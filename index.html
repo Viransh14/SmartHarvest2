@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartHarvest — Farming Smarter. Harvesting Better.</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+[data-theme="light"]{--green:#2E7D32;--gl:#43A047;--gd:#1B5E20;--gold:#F9A825;--blue:#0288D1;--bg:#E8F5E9;--bg2:#C8E6C9;--bg3:#F1F8F1;--sur:#FFFFFF;--sur2:#F4FAF4;--tx:#1A2E1A;--tx2:#3D5C3D;--tx3:#7A9E7A;--bd:#B2DFBB;--bd2:#D4EDDA;--red:#E53935;--ora:#F57C00;--sh:rgba(46,125,50,.10);--sh2:rgba(46,125,50,.2);--nav:rgba(255,255,255,.96);--sid:#FFFFFF;--inp:#FFFFFF;--hg:linear-gradient(135deg,#E8F5E9 0%,#C8E6C9 40%,#DCEDC8 100%);}
+[data-theme="dark"]{--green:#66BB6A;--gl:#81C784;--gd:#388E3C;--gold:#FFD54F;--blue:#29B6F6;--bg:#0D1B0D;--bg2:#142114;--bg3:#1A2A1A;--sur:#1E2E1E;--sur2:#243324;--tx:#E8F5E8;--tx2:#A5C8A5;--tx3:#5A8A5A;--bd:#2D4A2D;--bd2:#3A5A3A;--red:#EF5350;--ora:#FFA726;--sh:rgba(0,0,0,.4);--sh2:rgba(0,0,0,.6);--nav:rgba(14,24,14,.97);--sid:#1A2A1A;--inp:#243324;--hg:linear-gradient(135deg,#0D1B0D 0%,#142114 50%,#1A2A1A 100%);}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;transition:background .3s,color .3s;}
+h1,h2,h3,h4{font-family:'Poppins',sans-serif;}
+.num{font-family:'Montserrat',sans-serif;}
+.page{display:none;}
+.page.active{display:block;}
+#page-dashboard.active{display:flex;}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:10px;font-family:'Inter',sans-serif;font-weight:600;font-size:.875rem;cursor:pointer;border:none;transition:all .2s;}
+.bp{background:var(--green);color:#fff;}.bp:hover{background:var(--gd);transform:translateY(-1px);box-shadow:0 4px 16px var(--sh2);}
+.bo{background:transparent;color:var(--green);border:1.5px solid var(--green);}.bo:hover{background:var(--green);color:#fff;}
+.bg{background:transparent;color:var(--tx2);border:1.5px solid var(--bd);}.bg:hover{background:var(--sur2);color:var(--tx);}
+.bgold{background:var(--gold);color:#1a1a1a;}.bgold:hover{filter:brightness(1.1);transform:translateY(-1px);}
+.bdanger{background:#FFEBEE;color:var(--red);}.bdanger:hover{background:var(--red);color:#fff;}
+[data-theme="dark"] .bdanger{background:#3D0000;}
+.blg{padding:13px 28px;font-size:.96rem;border-radius:12px;}
+.tt{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--bd);background:var(--sur);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all .2s;}
+.tt:hover{border-color:var(--green);transform:rotate(20deg);}
+.nav-l{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--nav);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:64px;}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.logo-i{width:38px;height:38px;background:var(--green);border-radius:10px;display:flex;align-items:center;justify-content:center;}
+.logo-i svg{width:22px;height:22px;}
+.logo-t{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.12rem;color:var(--tx);}
+.logo-t span{color:var(--green);}
+.navlinks{display:flex;gap:28px;align-items:center;}
+.navlinks a{color:var(--tx2);font-size:.9rem;font-weight:500;transition:color .2s;cursor:pointer;}
+.navlinks a:hover{color:var(--green);}
+.navctas{display:flex;gap:10px;align-items:center;}
+.hero{min-height:100vh;display:flex;align-items:center;padding:90px 40px 60px;background:var(--hg);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(46,125,50,.08) 0%,transparent 70%);}
+.hero-in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;width:100%;}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:var(--bg2);color:var(--green);padding:6px 14px;border-radius:99px;font-size:.78rem;font-weight:700;margin-bottom:22px;border:1px solid var(--bd);}
+.hero-tag::before{content:'';width:6px;height:6px;background:var(--green);border-radius:50%;}
+.hero h1{font-size:3rem;font-weight:800;line-height:1.14;color:var(--tx);margin-bottom:18px;}
+.hero h1 span{color:var(--green);}
+.hero p{font-size:1.02rem;color:var(--tx2);line-height:1.72;margin-bottom:30px;max-width:440px;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px;}
+.hero-stats{display:flex;gap:32px;}
+.hs-num{font-size:1.55rem;font-weight:700;color:var(--green);}
+.hs-lbl{font-size:.78rem;color:var(--tx3);margin-top:2px;}
+.hv{background:var(--sur);border-radius:24px;padding:26px;box-shadow:0 20px 60px var(--sh2);border:1px solid var(--bd);}
+.hvh{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+.hvh h4{font-size:.88rem;color:var(--tx2);}
+.lbadge{background:var(--bg2);color:var(--green);font-size:.7rem;font-weight:700;padding:3px 10px;border-radius:99px;display:flex;align-items:center;gap:5px;}
+.ldot{width:5px;height:5px;background:var(--green);border-radius:50%;animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.minic{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.mc{background:var(--sur2);border-radius:12px;padding:13px;border:1px solid var(--bd);}
+.mc .l{font-size:.7rem;color:var(--tx3);margin-bottom:3px;font-weight:500;}
+.mc .v{font-family:'Montserrat',sans-serif;font-size:1.15rem;font-weight:700;color:var(--tx);}
+.mc .s{font-size:.68rem;margin-top:2px;}
+.mc.mg .v{color:var(--green);}
+.mc.mo .v{color:var(--gold);}
+.mc.mb .v{color:var(--blue);}
+.mchart{height:58px;background:var(--sur2);border-radius:10px;overflow:hidden;border:1px solid var(--bd);}
+.cchip{display:inline-flex;align-items:center;gap:5px;background:var(--bg2);color:var(--green);padding:5px 11px;border-radius:8px;font-size:.78rem;font-weight:600;margin:3px;border:1px solid var(--bd);}
+.sec{padding:80px 40px;}
+.sec-alt{background:var(--sur2);}
+.sec-dk{background:#0D1A0D;padding:80px 40px;}
+[data-theme="dark"] .sec-dk{background:#060D06;}
+.sec-hdr{text-align:center;max-width:560px;margin:0 auto 52px;}
+.ew{color:var(--green);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;}
+.sec-hdr h2{font-size:2.1rem;font-weight:800;line-height:1.2;margin-bottom:14px;color:var(--tx);}
+.sec-dk .sec-hdr h2{color:#fff;}
+.sec-dk .ew{color:var(--gold);}
+.sec-hdr p{color:var(--tx2);line-height:1.7;}
+.sec-dk .sec-hdr p{color:#78909C;}
+.fgrid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.fc{background:var(--sur);border-radius:16px;padding:28px;border:1px solid var(--bd);transition:all .25s;cursor:pointer;}
+.fc:hover{transform:translateY(-5px);box-shadow:0 12px 36px var(--sh2);border-color:var(--green);}
+.fi{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;font-size:1.35rem;}
+.fi.g{background:var(--bg2);}
+.fi.go{background:#FFF8E1;}[data-theme="dark"] .fi.go{background:#3D3000;}
+.fi.b{background:#E1F5FE;}[data-theme="dark"] .fi.b{background:#003050;}
+.fi.r{background:#FFEBEE;}[data-theme="dark"] .fi.r{background:#3D0000;}
+.fi.t{background:#E0F2F1;}[data-theme="dark"] .fi.t{background:#003330;}
+.fi.p{background:#F3E5F5;}[data-theme="dark"] .fi.p{background:#2D003D;}
+.fc h3{font-size:.98rem;font-weight:700;margin-bottom:8px;color:var(--tx);}
+.fc p{font-size:.855rem;color:var(--tx2);line-height:1.62;}
+.how-grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.how-step{text-align:center;position:relative;}
+.how-step::after{content:'→';position:absolute;right:-14px;top:16px;color:#546E7A;font-size:1.1rem;}
+.how-step:last-child::after{display:none;}
+.step-n{width:46px;height:46px;border-radius:14px;background:rgba(249,168,37,.15);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:1.1rem;color:var(--gold);border:1.5px solid rgba(249,168,37,.3);}
+.how-step h4{color:#fff;font-size:.88rem;font-weight:600;margin-bottom:6px;}
+.how-step p{color:#78909C;font-size:.78rem;line-height:1.5;}
+.tgrid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.tc{background:var(--sur);border-radius:16px;padding:26px;border:1px solid var(--bd);}
+.tc-stars{color:var(--gold);font-size:.88rem;margin-bottom:12px;}
+.tc-q{font-size:.875rem;color:var(--tx2);line-height:1.66;margin-bottom:18px;font-style:italic;}
+.tc-a{display:flex;align-items:center;gap:11px;}
+.tc-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.82rem;color:#fff;}
+.tc-n{font-weight:600;font-size:.855rem;color:var(--tx);}
+.tc-r{color:var(--tx3);font-size:.76rem;}
+footer{background:#0D1A0D;color:#78909C;padding:52px 40px 28px;}
+[data-theme="dark"] footer{background:#060D06;}
+.ft{max-width:1200px;margin:0 auto;}
+.ftop{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+.fb p{font-size:.855rem;line-height:1.7;margin-top:12px;}
+.fcol h5{color:#fff;font-size:.855rem;font-weight:600;margin-bottom:14px;}
+.fcol a{display:block;color:#607D8B;font-size:.83rem;margin-bottom:9px;transition:color .2s;cursor:pointer;}
+.fcol a:hover{color:var(--gl);}
+.fbot{border-top:1px solid #1A2E1A;padding-top:22px;display:flex;justify-content:space-between;font-size:.78rem;}
+.auth-pg{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;}
+.auth-il{background:linear-gradient(135deg,#1B5E20 0%,#2E7D32 60%,#388E3C 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 48px;color:#fff;position:relative;overflow:hidden;}
+[data-theme="dark"] .auth-il{background:linear-gradient(135deg,#0A1A0A 0%,#142114 60%,#1E301E 100%);}
+.auth-il::before{content:'';position:absolute;width:400px;height:400px;border-radius:50%;border:1px solid rgba(255,255,255,.08);top:-100px;right:-100px;}
+.auth-il h2{font-size:1.9rem;font-weight:800;margin-bottom:14px;line-height:1.22;}
+.auth-il p{opacity:.82;line-height:1.7;font-size:.93rem;max-width:340px;}
+.auth-feats{margin-top:38px;display:flex;flex-direction:column;gap:13px;}
+.afeat{display:flex;align-items:center;gap:11px;font-size:.855rem;}
+.afeat-i{width:32px;height:32px;background:rgba(255,255,255,.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.88rem;flex-shrink:0;}
+.auth-fs{display:flex;align-items:center;justify-content:center;padding:60px 40px;background:var(--bg);}
+.auth-fc{width:100%;max-width:420px;}
+.auth-fc h3{font-size:1.55rem;font-weight:800;margin-bottom:5px;color:var(--tx);}
+.auth-sub{color:var(--tx2);font-size:.88rem;margin-bottom:26px;}
+.bklink{display:inline-flex;align-items:center;gap:6px;color:var(--green);font-size:.82rem;font-weight:600;cursor:pointer;margin-bottom:20px;}
+.fg{margin-bottom:15px;}
+.fl{display:block;font-size:.8rem;font-weight:600;color:var(--tx);margin-bottom:5px;}
+.fi2{width:100%;padding:11px 14px;border-radius:10px;border:1.5px solid var(--bd);background:var(--inp);font-family:'Inter',sans-serif;font-size:.88rem;color:var(--tx);transition:border .2s,box-shadow .2s;outline:none;}
+.fi2:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(46,125,50,.12);}
+.fi2::placeholder{color:var(--tx3);}
+select.fi2{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23546E7A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.div{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--tx3);font-size:.78rem;}
+.div::before,.div::after{content:'';flex:1;height:1px;background:var(--bd);}
+.gbtn{width:100%;padding:11px;border-radius:10px;border:1.5px solid var(--bd);background:var(--sur);display:flex;align-items:center;justify-content:center;gap:10px;font-family:'Inter',sans-serif;font-weight:600;font-size:.86rem;cursor:pointer;transition:all .2s;color:var(--tx);}
+.gbtn:hover{border-color:var(--blue);background:var(--sur2);}
+.flink{font-size:.83rem;color:var(--tx2);text-align:center;margin-top:18px;}
+.flink span{color:var(--green);font-weight:600;cursor:pointer;}
+.errmsg{color:var(--red);font-size:.78rem;margin-top:5px;display:none;padding:8px 12px;background:#FFEBEE;border-radius:8px;}
+[data-theme="dark"] .errmsg{background:#3D0000;}
+.sucmsg{background:var(--bg2);color:var(--green);padding:11px 15px;border-radius:10px;font-size:.855rem;margin-bottom:14px;display:none;border:1px solid var(--bd);}
+.sidebar{width:240px;background:var(--sid);border-right:1px solid var(--bd);display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;z-index:100;transition:transform .3s,background .3s;}
+.slogo{padding:18px 20px 14px;border-bottom:1px solid var(--bd);}
+.snav{flex:1;padding:10px 0;overflow-y:auto;}
+.nsec{padding:12px 18px 5px;font-size:.68rem;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.09em;}
+.ni{display:flex;align-items:center;gap:10px;padding:10px 20px;cursor:pointer;transition:all .15s;font-size:.855rem;color:var(--tx2);font-weight:500;border-left:3px solid transparent;margin:1px 0;}
+.ni:hover{background:var(--sur2);color:var(--tx);}
+.ni.act{background:var(--bg2);color:var(--green);border-left-color:var(--green);font-weight:600;}
+.ni .nic{font-size:.95rem;width:20px;text-align:center;}
+.nbadge{margin-left:auto;background:var(--red);color:#fff;font-size:.62rem;font-weight:700;padding:2px 7px;border-radius:99px;}
+.sfooter{padding:14px 18px;border-top:1px solid var(--bd);}
+.uchip{display:flex;align-items:center;gap:9px;cursor:pointer;padding:8px;border-radius:10px;transition:background .15s;}
+.uchip:hover{background:var(--sur2);}
+.uav{width:34px;height:34px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.82rem;flex-shrink:0;}
+.unm{font-size:.83rem;font-weight:600;color:var(--tx);}
+.url{font-size:.7rem;color:var(--tx3);}
+.mc2{margin-left:240px;flex:1;min-height:100vh;background:var(--bg);}
+.topb{height:60px;background:var(--sur);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:0 26px;position:sticky;top:0;z-index:50;}
+.tbl{display:flex;align-items:center;gap:14px;}
+.pt{font-size:1.02rem;font-weight:700;color:var(--tx);}
+.tbr{display:flex;align-items:center;gap:10px;}
+.ibtn{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--bd);background:var(--sur);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.95rem;transition:all .15s;position:relative;color:var(--tx2);}
+.ibtn:hover{border-color:var(--green);color:var(--green);}
+.ndot{position:absolute;top:5px;right:5px;width:7px;height:7px;background:var(--red);border-radius:50%;border:1.5px solid var(--sur);}
+.pc{padding:26px;}
+.cr{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px;}
+.dc{background:var(--sur);border-radius:16px;padding:20px;border:1px solid var(--bd);transition:all .2s;}
+.dc:hover{box-shadow:0 4px 20px var(--sh);transform:translateY(-2px);}
+.dch{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;}
+.dci{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.05rem;}
+.dct{font-size:.73rem;font-weight:600;display:flex;align-items:center;gap:3px;}
+.tu{color:var(--green);}.td{color:var(--red);}
+.dcv{font-family:'Montserrat',sans-serif;font-size:1.7rem;font-weight:700;color:var(--tx);}
+.dcl{font-size:.76rem;color:var(--tx3);margin-top:3px;}
+.two-c{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:20px;}
+.three-c{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:20px;}
+.pnl{background:var(--sur);border-radius:16px;border:1px solid var(--bd);padding:22px;transition:background .3s;}
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.pt2{font-size:.93rem;font-weight:700;color:var(--tx);}
+.psub{font-size:.75rem;color:var(--tx3);margin-top:2px;}
+.ca{height:190px;position:relative;}
+.bdg{display:inline-flex;align-items:center;padding:3px 9px;border-radius:99px;font-size:.7rem;font-weight:700;}
+.bg2{background:var(--bg2);color:var(--green);}
+.bgo{background:#FFF8E1;color:#E65100;}[data-theme="dark"] .bgo{background:#3D2000;color:var(--gold);}
+.br{background:#FFEBEE;color:var(--red);}[data-theme="dark"] .br{background:#3D0000;color:#EF9A9A;}
+.bb{background:#E1F5FE;color:var(--blue);}[data-theme="dark"] .bb{background:#003050;color:var(--blue);}
+.bgr{background:var(--sur2);color:var(--tx2);}
+.pb{height:6px;background:var(--bg2);border-radius:99px;overflow:hidden;}
+.pf{height:100%;border-radius:99px;transition:width .6s ease;}
+.tw{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:.855rem;}
+thead th{padding:9px 11px;text-align:left;font-size:.72rem;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--bd);}
+tbody td{padding:11px 11px;border-bottom:1px solid var(--bd2);color:var(--tx);}
+tbody tr:hover td{background:var(--sur2);}
+tbody tr:last-child td{border-bottom:none;}
+.al{padding:12px 16px;border-radius:11px;display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;}
+.alw{background:#FFF8E1;border:1px solid #FFE0B2;}[data-theme="dark"] .alw{background:#2D1A00;border-color:#5D3A00;}
+.ald{background:#FFEBEE;border:1px solid #FFCDD2;}[data-theme="dark"] .ald{background:#2D0000;border-color:#5D0000;}
+.als{background:var(--bg2);border:1px solid var(--bd);}
+.ali{background:#E1F5FE;border:1px solid #B3E5FC;}[data-theme="dark"] .ali{background:#001830;border-color:#00395D;}
+.al-ic{font-size:1rem;}
+.al-t{font-weight:600;font-size:.84rem;margin-bottom:2px;color:var(--tx);}
+.al-b{font-size:.78rem;color:var(--tx2);}
+.rh{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;}
+.rv{font-family:'Montserrat',sans-serif;font-size:1.05rem;font-weight:700;color:var(--green);}
+.ri{width:100%;-webkit-appearance:none;height:4px;border-radius:99px;background:var(--bd);outline:none;cursor:pointer;}
+.ri::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--green);cursor:pointer;border:2px solid var(--sur);box-shadow:0 1px 4px var(--sh2);}
+.soils{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:6px;}
+.sopt{border:1.5px solid var(--bd);border-radius:10px;padding:9px 6px;text-align:center;cursor:pointer;transition:all .15s;font-size:.8rem;font-weight:500;color:var(--tx2);background:var(--sur2);}
+.sopt:hover{border-color:var(--green);color:var(--green);}
+.sopt.sel{border-color:var(--green);background:var(--bg2);color:var(--green);font-weight:700;}
+.sopt span{font-size:1.25rem;display:block;margin-bottom:3px;}
+.rg{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;}
+.crc{background:var(--sur);border-radius:16px;border:1.5px solid var(--bd);padding:16px;text-align:center;cursor:pointer;transition:all .2s;}
+.crc:hover{border-color:var(--green);transform:translateY(-3px);box-shadow:0 8px 28px var(--sh2);}
+.crc.top{border-color:var(--green);background:var(--bg2);}
+.cem{font-size:2.1rem;display:block;margin-bottom:9px;}
+.cn{font-weight:700;font-size:.92rem;margin-bottom:6px;color:var(--tx);}
+.sn{font-family:'Montserrat',sans-serif;font-size:1.05rem;font-weight:700;color:var(--green);}
+.tb{background:var(--gold);color:#1a1a1a;font-size:.66rem;font-weight:700;padding:2px 8px;border-radius:99px;margin-bottom:7px;display:inline-block;}
+.cwrap{display:flex;flex-direction:column;height:calc(100vh - 130px);}
+.cmsgs{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;background:var(--bg);}
+.cmsg{display:flex;gap:10px;max-width:78%;}
+.cmsg.u{align-self:flex-end;flex-direction:row-reverse;}
+.mav{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.82rem;flex-shrink:0;}
+.mav-a{background:var(--green);color:#fff;}
+.mav-u{background:var(--gold);color:#1a1a1a;}
+.mb2{background:var(--sur);border-radius:14px;padding:11px 15px;font-size:.86rem;line-height:1.6;border:1px solid var(--bd);color:var(--tx);}
+.cmsg.u .mb2{background:var(--green);color:#fff;border-color:transparent;border-radius:14px 4px 14px 14px;}
+.cmsg.ai .mb2{border-radius:4px 14px 14px 14px;}
+.cia{padding:14px;border-top:1px solid var(--bd);background:var(--sur);}
+.cchips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:11px;}
+.cchip{background:var(--sur2);border:1px solid var(--bd);border-radius:99px;padding:5px 13px;font-size:.76rem;cursor:pointer;transition:all .15s;color:var(--tx2);}
+.cchip:hover{border-color:var(--green);color:var(--green);background:var(--bg2);}
+.cirow{display:flex;gap:9px;align-items:flex-end;}
+.cinp{flex:1;padding:11px 15px;border-radius:11px;border:1.5px solid var(--bd);font-family:'Inter',sans-serif;font-size:.88rem;resize:none;outline:none;min-height:44px;max-height:110px;line-height:1.5;background:var(--inp);color:var(--tx);}
+.cinp:focus{border-color:var(--green);}
+.tid{display:flex;gap:4px;padding:11px 15px;}
+.td2{width:6px;height:6px;background:var(--tx3);border-radius:50%;animation:typ 1.2s infinite;}
+.td2:nth-child(2){animation-delay:.2s;}
+.td2:nth-child(3){animation-delay:.4s;}
+@keyframes typ{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.rc{border-radius:12px;padding:16px;margin-bottom:10px;display:flex;align-items:center;gap:14px;}
+.rc-h{background:#FFEBEE;border:1px solid #FFCDD2;}[data-theme="dark"] .rc-h{background:#2D0000;border-color:#5D0000;}
+.rc-m{background:#FFF8E1;border:1px solid #FFE0B2;}[data-theme="dark"] .rc-m{background:#2D1800;border-color:#5D3A00;}
+.rc-l{background:var(--bg2);border:1px solid var(--bd);}
+.ri2{font-size:1.8rem;}
+.rn{font-weight:700;font-size:.9rem;color:var(--tx);}
+.rcr{font-size:.76rem;color:var(--tx2);}
+.rp{font-family:'Montserrat',sans-serif;font-size:1.35rem;font-weight:700;margin-left:auto;}
+.rc-h .rp{color:var(--red);}
+.rc-m .rp{color:var(--ora);}
+.rc-l .rp{color:var(--green);}
+.whero{background:linear-gradient(135deg,#0277BD,#0288D1);border-radius:16px;padding:26px;color:#fff;margin-bottom:20px;}
+[data-theme="dark"] .whero{background:linear-gradient(135deg,#00284D,#003B6E);}
+.wm{display:flex;justify-content:space-between;align-items:flex-start;}
+.wt{font-family:'Montserrat',sans-serif;font-size:3.4rem;font-weight:700;}
+.wmeta{margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.wmi{text-align:center;}
+.wmv{font-family:'Montserrat',sans-serif;font-size:1.05rem;font-weight:600;}
+.wml{font-size:.72rem;opacity:.75;margin-top:2px;}
+.frow{display:grid;grid-template-columns:repeat(7,1fr);gap:9px;}
+.fcard{background:var(--sur);border-radius:12px;padding:13px 9px;text-align:center;border:1px solid var(--bd);}
+.fd{font-size:.72rem;color:var(--tx3);font-weight:600;margin-bottom:7px;}
+.fic{font-size:1.35rem;margin-bottom:7px;}
+.fhi{font-family:'Montserrat',sans-serif;font-size:.9rem;font-weight:700;color:var(--tx);}
+.flo{font-size:.75rem;color:var(--tx3);}
+.susc{background:linear-gradient(135deg,#1B5E20,#2E7D32);border-radius:16px;padding:26px;color:#fff;text-align:center;}
+[data-theme="dark"] .susc{background:linear-gradient(135deg,#0A1A0A,#142114);}
+.suss{font-family:'Montserrat',sans-serif;font-size:3.8rem;font-weight:700;}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.scard{background:var(--sur);border-radius:16px;border:1px solid var(--bd);padding:19px;transition:all .2s;}
+.scard:hover{box-shadow:0 8px 28px var(--sh2);}
+.sn2{font-weight:700;font-size:.97rem;margin:10px 0 4px;color:var(--tx);}
+.sl{font-size:.8rem;color:var(--tx2);margin-bottom:8px;}
+.sp{font-size:.8rem;color:var(--tx2);margin-bottom:13px;}
+.sacts{display:flex;gap:8px;margin-top:13px;}
+.schc{background:var(--sur);border-radius:16px;border:1px solid var(--bd);padding:20px;margin-bottom:13px;}
+.scn{font-weight:700;font-size:.95rem;margin-bottom:6px;color:var(--tx);}
+.scd{font-size:.84rem;color:var(--tx2);line-height:1.62;margin-bottom:12px;}
+.sce{font-size:.79rem;background:var(--sur2);padding:9px 13px;border-radius:9px;color:var(--tx2);margin-bottom:12px;border:1px solid var(--bd);}
+.ph2{background:var(--sur);border-radius:16px;border:1px solid var(--bd);padding:26px;margin-bottom:18px;display:flex;align-items:center;gap:22px;}
+.pav{width:70px;height:70px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1.55rem;flex-shrink:0;}
+.pnm{font-size:1.35rem;font-weight:700;color:var(--tx);}
+.psi{font-size:.8rem;color:var(--tx3);margin-top:4px;}
+.psts{display:flex;gap:26px;margin-top:13px;}
+.pst .num{font-size:1.15rem;font-weight:700;color:var(--green);}
+.pst p{font-size:.76rem;color:var(--tx3);}
+.npnl{position:fixed;top:62px;right:16px;width:340px;background:var(--sur);border-radius:16px;box-shadow:0 20px 60px var(--sh2);border:1px solid var(--bd);z-index:300;display:none;max-height:440px;overflow-y:auto;}
+.npnl.open{display:block;}
+.nh{padding:14px 17px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;}
+.ni2{padding:13px 17px;border-bottom:1px solid var(--bd2);display:flex;gap:11px;cursor:pointer;transition:background .15s;}
+.ni2:hover{background:var(--sur2);}
+.ni2:last-child{border:none;}
+.nic2{font-size:1.1rem;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.nt{font-size:.83rem;font-weight:600;color:var(--tx);}
+.nb{font-size:.76rem;color:var(--tx2);line-height:1.4;}
+.ntm{font-size:.68rem;color:var(--tx3);margin-top:3px;}
+.ud{width:7px;height:7px;background:var(--green);border-radius:50%;flex-shrink:0;margin-top:6px;}
+.lsp{width:32px;height:32px;border:3px solid var(--bd);border-top-color:var(--green);border-radius:50%;animation:spin .7s linear infinite;margin:40px auto;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.anst{text-align:center;padding:40px;display:none;}
+.anst p{color:var(--tx2);font-size:.88rem;margin-top:11px;}
+.sep{height:1px;background:var(--bd);margin:18px 0;}
+.srow{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--bd2);}
+.sday{width:55px;font-size:.8rem;font-weight:600;color:var(--tx2);}
+.sbw{flex:1;height:8px;background:var(--bg2);border-radius:99px;}
+.sb{height:100%;background:var(--blue);border-radius:99px;}
+.sa{font-size:.78rem;font-weight:600;color:var(--blue);width:50px;text-align:right;}
+.pr{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bd2);font-size:.855rem;color:var(--tx);}
+.prt{border-top:2px solid var(--bd);border-bottom:none;padding-top:13px;font-weight:700;font-size:.97rem;}
+.pp{color:var(--green);font-weight:700;}
+.pn{color:var(--red);font-weight:700;}
+.tab{display:none;}
+.tab.at{display:block;}
+@media(max-width:900px){
+.sidebar{transform:translateX(-100%);}
+.mc2{margin-left:0;}
+.cr{grid-template-columns:1fr 1fr;}
+.two-c,.three-c{grid-template-columns:1fr;}
+.fgrid{grid-template-columns:1fr 1fr;}
+.hero-in{grid-template-columns:1fr;}
+.hv{display:none;}
+.frow{grid-template-columns:repeat(4,1fr);}
+.rg{grid-template-columns:repeat(2,1fr);}
+.sgrid{grid-template-columns:1fr 1fr;}
+.auth-pg{grid-template-columns:1fr;}
+.auth-il{display:none;}
+.ftop{grid-template-columns:1fr 1fr;}
+.navlinks{display:none;}
+.how-grid{grid-template-columns:1fr 1fr;}
+.tgrid{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+.fgrid,.sgrid,.cr{grid-template-columns:1fr;}
+.rg{grid-template-columns:1fr 1fr;}
+.nav-l{padding:0 18px;}
+.sec{padding:56px 18px;}
+.hero{padding:80px 18px 50px;}
+.hero h1{font-size:2.1rem;}
+}
+</style>
+</head>
+<body>
+<!-- ════════════ LANDING ════════════ -->
+<div id="page-landing" class="page active">
+  <nav class="nav-l">
+    <div class="logo" onclick="goto('landing')">
+      <div class="logo-i"><svg viewBox="0 0 22 22" fill="none"><path d="M11 2C7 2 4 5 4 9c0 3 2 5.5 5 6.5V18h4v-2.5c3-1 5-3.5 5-6.5 0-4-3-7-7-7z" fill="#fff" opacity=".9"/><path d="M9 12l1.5 1.5L13 10" stroke="#2E7D32" stroke-width="1.5" stroke-linecap="round"/><circle cx="11" cy="20" r="1.5" fill="#F9A825"/></svg></div>
+      <span class="logo-t">Smart<span>Harvest</span></span>
+    </div>
+    <div class="navlinks">
+      <a onclick="scrollSec('features')">Features</a>
+      <a onclick="scrollSec('how')">How It Works</a>
+      <a onclick="scrollSec('testimonials')">Farmers</a>
+      <a onclick="scrollSec('footer-sec')">Contact</a>
+    </div>
+    <div class="navctas">
+      <button class="tt" onclick="toggleTheme()" id="tb1">🌙</button>
+      <button class="btn bg" onclick="goto('login')">Log In</button>
+      <button class="btn bp" onclick="goto('signup')">Get Started Free →</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-in">
+      <div>
+        <div class="hero-tag">🌿 AI-Powered Farming Intelligence</div>
+        <h1>Farming <span>Smarter.</span><br>Harvesting <span>Better.</span></h1>
+        <p>Get crop recommendations, climate insights, disease predictions, and profitability forecasts — all powered by AI, built for every farmer.</p>
+        <div class="hero-btns">
+          <button class="btn bp blg" onclick="goto('signup')">🌾 Start Predicting Free</button>
+          <button class="btn bo blg" onclick="goDash()">View Demo →</button>
+        </div>
+        <div class="hero-stats">
+          <div><div class="hs-num num">85%+</div><div class="hs-lbl">Recommendation Accuracy</div></div>
+          <div><div class="hs-num num">12K+</div><div class="hs-lbl">Active Farmers</div></div>
+          <div><div class="hs-num num">32%</div><div class="hs-lbl">Avg Yield Increase</div></div>
+        </div>
+      </div>
+      <div class="hv">
+        <div class="hvh"><h4>Live Farm Dashboard</h4><div class="lbadge"><div class="ldot"></div>Live</div></div>
+        <div class="minic">
+          <div class="mc mg"><div class="l">Recommended Crop</div><div class="v">🌾 Wheat</div><div class="s" style="color:var(--green)">92% Suitability</div></div>
+          <div class="mc mo"><div class="l">Expected Yield</div><div class="v">4.8 T/ac</div><div class="s" style="color:var(--gold)">↑ 18% vs last</div></div>
+          <div class="mc mb"><div class="l">Profit Estimate</div><div class="v">₹1.2L</div><div class="s" style="color:var(--blue)">Per acre</div></div>
+          <div class="mc"><div class="l">Sustainability</div><div class="v">78/100</div><div class="s" style="color:var(--tx3)">Good ✓</div></div>
+        </div>
+        <div class="mchart"><svg viewBox="0 0 280 58" preserveAspectRatio="none" style="width:100%;height:100%"><defs><linearGradient id="hg2" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#2E7D32" stop-opacity=".3"/><stop offset="100%" stop-color="#2E7D32" stop-opacity="0"/></linearGradient></defs><path d="M0,44 C30,39 50,19 80,24 S130,9 160,14 S220,4 280,7 V58 H0 Z" fill="url(#hg2)"/><path d="M0,44 C30,39 50,19 80,24 S130,9 160,14 S220,4 280,7" fill="none" stroke="#2E7D32" stroke-width="2"/></svg></div>
+        <div style="margin-top:11px"><span class="cchip">🌾 Wheat</span><span class="cchip">🌽 Maize</span><span class="cchip">🫘 Soybean</span><span class="cchip">🌻 Sunflower</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-alt" id="features" style="padding-top:100px;">
+    <div class="sec-hdr">
+      <div class="ew">PLATFORM FEATURES</div>
+      <h2>Every Tool a Modern Farmer Needs</h2>
+      <p>From AI-driven crop recommendations to marketplace discovery — SmartHarvest covers your entire farming lifecycle.</p>
+    </div>
+    <div class="fgrid">
+      <div class="fc" onclick="goDash('crop')"><div class="fi g">🌱</div><h3>Smart Crop Recommendation</h3><p>Input soil type, NPK levels, and climate data. Our AI returns top 5 crops with suitability scores and profit estimates.</p></div>
+      <div class="fc" onclick="goDash('yield')"><div class="fi go">📊</div><h3>AI Yield Prediction</h3><p>Predict yield per acre, total production, and expected market value before you plant. Analyzes 50+ variables.</p></div>
+      <div class="fc" onclick="goDash('climate')"><div class="fi b">🌦️</div><h3>Climate Intelligence</h3><p>Real-time weather, 7-day forecasts, drought alerts, and heatwave risk assessments for your region.</p></div>
+      <div class="fc" onclick="goDash('disease')"><div class="fi r">🔬</div><h3>Disease Prediction</h3><p>Identify crop disease risks before they spread. Flags outbreaks with prevention tips and treatment protocols.</p></div>
+      <div class="fc" onclick="goDash('sustainability')"><div class="fi t">♻️</div><h3>Sustainability Dashboard</h3><p>Track carbon footprint, water usage, and fertilizer consumption. Get a Sustainability Score and improvement plan.</p></div>
+      <div class="fc" onclick="goDash('ai')"><div class="fi p">🤖</div><h3>AI Farming Assistant</h3><p>Ask anything about crops, pests, irrigation, government schemes. Powered by AI with multilingual support.</p></div>
+    </div>
+  </section>
+
+  <section class="sec-dk" id="how">
+    <div class="sec-hdr">
+      <div class="ew">HOW IT WORKS</div>
+      <h2 style="color:#fff">From Farm Data to Smart Decisions</h2>
+      <p>Four steps to transform your farming with AI intelligence.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-step"><div class="step-n">1</div><h4>Enter Farm Data</h4><p>Input soil type, NPK, location, and farm size in under 2 minutes.</p></div>
+      <div class="how-step"><div class="step-n">2</div><h4>AI Analysis</h4><p>Models analyze your data against thousands of agricultural records.</p></div>
+      <div class="how-step"><div class="step-n">3</div><h4>Get Recommendations</h4><p>Receive ranked crops, yield forecasts, and risk reports instantly.</p></div>
+      <div class="how-step"><div class="step-n">4</div><h4>Improve Harvest</h4><p>Follow AI-guided irrigation, fertilizer, and pest management plans.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="testimonials" style="background:var(--bg2);">
+    <div class="sec-hdr">
+      <div class="ew">FARMER STORIES</div>
+      <h2>Real Results from Real Fields</h2>
+    </div>
+    <div class="tgrid">
+      <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-q">"SmartHarvest recommended Mustard over my usual Wheat. The yield was 40% higher and I earned ₹80,000 more per acre. This app changed everything."</p><div class="tc-a"><div class="tc-av" style="background:#2E7D32">R</div><div><div class="tc-n">Rajesh Kumar</div><div class="tc-r">Wheat Farmer, Punjab</div></div></div></div>
+      <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-q">"The disease prediction saved my entire cotton crop. The AI flagged powdery mildew 2 weeks early and I took action in time. Lost nothing."</p><div class="tc-a"><div class="tc-av" style="background:#F9A825;color:#1a1a1a">P</div><div><div class="tc-n">Priya Desai</div><div class="tc-r">Cotton Farmer, Gujarat</div></div></div></div>
+      <div class="tc"><div class="tc-stars">★★★★☆</div><p class="tc-q">"As an agriculture student, the AI assistant helped me understand fertilizer ratios better than any textbook. Highly recommend to everyone."</p><div class="tc-a"><div class="tc-av" style="background:#0288D1">A</div><div><div class="tc-n">Arun Sharma</div><div class="tc-r">Agri Student, Rajasthan</div></div></div></div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--green);text-align:center;">
+    <h2 style="color:#fff;font-size:2rem;margin-bottom:12px;">Ready to Farm Smarter?</h2>
+    <p style="color:rgba(255,255,255,.85);margin-bottom:28px;font-size:1rem;">Join 12,000+ farmers already using SmartHarvest to maximize their yields.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn bgold blg" onclick="goto('signup')">🌾 Create Free Account</button>
+      <button class="btn blg" style="background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.4)" onclick="goDash()">View Demo Dashboard</button>
+    </div>
+  </section>
+
+  <footer id="footer-sec">
+    <div class="ft">
+      <div class="ftop">
+        <div class="fb">
+          <div class="logo" onclick="goto('landing')"><div class="logo-i"><svg viewBox="0 0 22 22" fill="none"><path d="M11 2C7 2 4 5 4 9c0 3 2 5.5 5 6.5V18h4v-2.5c3-1 5-3.5 5-6.5 0-4-3-7-7-7z" fill="#fff" opacity=".9"/><circle cx="11" cy="20" r="1.5" fill="#F9A825"/></svg></div><span class="logo-t" style="color:#fff">Smart<span>Harvest</span></span></div>
+          <p style="margin-top:13px">Farming Smarter. Harvesting Better. Empowering India's farmers with AI-driven agricultural intelligence.</p>
+        </div>
+        <div class="fcol"><h5>Platform</h5><a onclick="goDash('crop')">Crop Prediction</a><a onclick="goDash('yield')">Yield Forecast</a><a onclick="goDash('climate')">Climate Intel</a><a onclick="goDash('ai')">AI Assistant</a><a onclick="goDash('marketplace')">Marketplace</a></div>
+        <div class="fcol"><h5>Company</h5><a>About Us</a><a>Careers</a><a>Blog</a><a>Press</a></div>
+        <div class="fcol"><h5>Support</h5><a>Help Center</a><a onclick="scrollSec('footer-sec')">Contact</a><a>Privacy Policy</a><a>Terms of Use</a></div>
+      </div>
+      <div class="fbot"><span>© 2025 SmartHarvest. All rights reserved.</span><span>Built with ♥ for Indian Farmers</span></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ════════════ SIGNUP ════════════ -->
+<div id="page-signup" class="page">
+  <div class="auth-pg">
+    <div class="auth-il">
+      <div class="logo" onclick="goto('landing')" style="position:absolute;top:24px;left:24px"><div class="logo-i"><svg viewBox="0 0 22 22" fill="none"><path d="M11 2C7 2 4 5 4 9c0 3 2 5.5 5 6.5V18h4v-2.5c3-1 5-3.5 5-6.5 0-4-3-7-7-7z" fill="#fff" opacity=".9"/><circle cx="11" cy="20" r="1.5" fill="#F9A825"/></svg></div><span class="logo-t" style="color:#fff">Smart<span style="color:var(--gold)">Harvest</span></span></div>
+      <h2>Join 12,000+ Farmers Growing Smarter</h2>
+      <p>AI-powered crop recommendations, yield forecasts, and climate alerts — free forever.</p>
+      <div class="auth-feats">
+        <div class="afeat"><div class="afeat-i">🌱</div><span>AI crop recommendations for your soil</span></div>
+        <div class="afeat"><div class="afeat-i">📊</div><span>Yield prediction with profit estimator</span></div>
+        <div class="afeat"><div class="afeat-i">🔬</div><span>Early disease detection &amp; alerts</span></div>
+        <div class="afeat"><div class="afeat-i">🤖</div><span>24/7 AI assistant in your language</span></div>
+      </div>
+    </div>
+    <div class="auth-fs">
+      <div class="auth-fc">
+        <div class="bklink" onclick="goto('landing')">← Back to Home</div>
+        <h3>Create Your Account</h3>
+        <p class="auth-sub">Free forever. No credit card needed.</p>
+        <div class="sucmsg" id="su-suc">✅ Account created! Taking you to dashboard…</div>
+        <div class="fr">
+          <div class="fg"><label class="fl">Full Name *</label><input class="fi2" id="su-name" placeholder="Ramesh Kumar" type="text"></div>
+          <div class="fg"><label class="fl">Phone *</label><input class="fi2" id="su-phone" placeholder="+91 98765 43210" type="tel"></div>
+        </div>
+        <div class="fg"><label class="fl">Email Address *</label><input class="fi2" id="su-email" placeholder="farmer@example.com" type="email"></div>
+        <div class="fr">
+          <div class="fg"><label class="fl">State *</label><select class="fi2" id="su-state"><option value="">Select State</option><option>Rajasthan</option><option>Punjab</option><option>Haryana</option><option>Uttar Pradesh</option><option>Madhya Pradesh</option><option>Gujarat</option><option>Maharashtra</option><option>Karnataka</option><option>Tamil Nadu</option><option>Bihar</option></select></div>
+          <div class="fg"><label class="fl">Language</label><select class="fi2" id="su-lang"><option>English</option><option>Hindi</option><option>Punjabi</option><option>Gujarati</option><option>Marathi</option></select></div>
+        </div>
+        <div class="fg"><label class="fl">Password *</label><input class="fi2" id="su-pass" placeholder="Min. 8 characters" type="password"></div>
+        <div class="errmsg" id="su-err">Please fill all required fields (password min 8 chars, valid email).</div>
+        <button class="btn bp" style="width:100%;justify-content:center;padding:12px;margin-top:4px" onclick="doSignup()">Create Account →</button>
+        <div class="div">or</div>
+        <button class="gbtn" onclick="goDash()"><svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.25-.164-1.84H9v3.481h4.844a4.14 4.14 0 01-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 009 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 013.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 000 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 00.957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z"/></svg>Continue with Google</button>
+        <p class="flink">Already have an account? <span onclick="goto('login')">Sign in</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ LOGIN ════════════ -->
+<div id="page-login" class="page">
+  <div class="auth-pg">
+    <div class="auth-il">
+      <div class="logo" onclick="goto('landing')" style="position:absolute;top:24px;left:24px"><div class="logo-i"><svg viewBox="0 0 22 22" fill="none"><path d="M11 2C7 2 4 5 4 9c0 3 2 5.5 5 6.5V18h4v-2.5c3-1 5-3.5 5-6.5 0-4-3-7-7-7z" fill="#fff" opacity=".9"/><circle cx="11" cy="20" r="1.5" fill="#F9A825"/></svg></div><span class="logo-t" style="color:#fff">Smart<span style="color:var(--gold)">Harvest</span></span></div>
+      <h2>Welcome Back, Farmer</h2>
+      <p>Your crops are waiting. Log back in to check recommendations, forecasts, and AI insights.</p>
+      <div class="auth-feats" style="margin-top:32px">
+        <div class="afeat"><div class="afeat-i">🌾</div><span>Your personalized crop dashboard</span></div>
+        <div class="afeat"><div class="afeat-i">📡</div><span>Real-time climate &amp; disease alerts</span></div>
+        <div class="afeat"><div class="afeat-i">💰</div><span>Track yield &amp; profit predictions</span></div>
+      </div>
+    </div>
+    <div class="auth-fs">
+      <div class="auth-fc">
+        <div class="bklink" onclick="goto('landing')">← Back to Home</div>
+        <h3>Sign In</h3>
+        <p class="auth-sub">Enter your credentials to access your farm dashboard.</p>
+        <div class="fg"><label class="fl">Email Address</label><input class="fi2" id="li-em" placeholder="farmer@example.com" type="email" value="demo@smartharvest.in"></div>
+        <div class="fg"><label class="fl">Password</label><input class="fi2" id="li-pw" placeholder="Your password" type="password" value="demo1234"><div style="text-align:right;margin-top:5px"><span style="font-size:.78rem;color:var(--green);cursor:pointer">Forgot Password?</span></div></div>
+        <div class="errmsg" id="li-err">Please enter your email and password.</div>
+        <button class="btn bp" style="width:100%;justify-content:center;padding:12px;margin-bottom:3px" onclick="doLogin()">Log In →</button>
+        <div class="div">or</div>
+        <button class="gbtn" onclick="goDash()"><svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.25-.164-1.84H9v3.481h4.844a4.14 4.14 0 01-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 009 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 013.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 000 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 00.957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z"/></svg>Continue with Google</button>
+        <p class="flink">New to SmartHarvest? <span onclick="goto('signup')">Create account</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ DASHBOARD ════════════ -->
+<div id="page-dashboard" class="page">
+  <aside class="sidebar" id="sidebar">
+    <div class="slogo">
+      <div class="logo" onclick="goto('landing')"><div class="logo-i"><svg viewBox="0 0 22 22" fill="none"><path d="M11 2C7 2 4 5 4 9c0 3 2 5.5 5 6.5V18h4v-2.5c3-1 5-3.5 5-6.5 0-4-3-7-7-7z" fill="#fff" opacity=".9"/><circle cx="11" cy="20" r="1.5" fill="#F9A825"/></svg></div><span class="logo-t">Smart<span>Harvest</span></span></div>
+    </div>
+    <nav class="snav">
+      <div class="nsec">Main</div>
+      <div class="ni act" onclick="sw('home',this)"><span class="nic">🏠</span>Home</div>
+      <div class="ni" onclick="sw('crop',this)"><span class="nic">🌱</span>Crop Recommendation</div>
+      <div class="ni" onclick="sw('yield',this)"><span class="nic">📊</span>Yield Prediction</div>
+      <div class="ni" onclick="sw('climate',this)"><span class="nic">🌦️</span>Climate Dashboard</div>
+      <div class="nsec">Intelligence</div>
+      <div class="ni" onclick="sw('disease',this)"><span class="nic">🔬</span>Disease Analysis<span class="nbadge">2</span></div>
+      <div class="ni" onclick="sw('irrigation',this)"><span class="nic">💧</span>Irrigation Planner</div>
+      <div class="ni" onclick="sw('sustainability',this)"><span class="nic">♻️</span>Sustainability</div>
+      <div class="nsec">More</div>
+      <div class="ni" onclick="sw('ai',this)"><span class="nic">🤖</span>AI Assistant</div>
+      <div class="ni" onclick="sw('marketplace',this)"><span class="nic">🏪</span>Marketplace</div>
+      <div class="ni" onclick="sw('schemes',this)"><span class="nic">📋</span>Govt Schemes</div>
+      <div class="ni" onclick="sw('profile',this)"><span class="nic">👤</span>Profile</div>
+    </nav>
+    <div class="sfooter">
+      <div class="uchip" onclick="sw('profile',null)">
+        <div class="uav" id="d-av">RK</div>
+        <div><div class="unm" id="d-nm">Rajesh Kumar</div><div class="url">Wheat Farmer · Punjab</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="mc2">
+    <div class="topb">
+      <div class="tbl"><span class="pt" id="pg-title">Dashboard</span></div>
+      <div class="tbr">
+        <button class="tt" onclick="toggleTheme()" id="tb2">🌙</button>
+        <button class="ibtn" onclick="toggleNotif()" style="position:relative">🔔<div class="ndot" id="ndot"></div></button>
+        <button class="btn bg" style="padding:6px 13px;font-size:.8rem" onclick="goto('landing')">← Exit</button>
+      </div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="npnl" id="npnl">
+      <div class="nh"><span style="font-weight:700;font-size:.88rem;color:var(--tx)">Notifications</span><span style="font-size:.76rem;color:var(--green);cursor:pointer" onclick="clearN()">Mark all read</span></div>
+      <div class="ni2"><div class="nic2" style="background:#FFEBEE">🌧️</div><div style="flex:1"><div class="nt">Heavy Rainfall Alert</div><div class="nb">180mm expected in Punjab over next 48hrs. Prepare drainage.</div><div class="ntm">2 hours ago</div></div><div class="ud"></div></div>
+      <div class="ni2"><div class="nic2" style="background:#FFEBEE">⚠️</div><div style="flex:1"><div class="nt">Disease Risk: Powdery Mildew</div><div class="nb">72% risk detected for your wheat crop.</div><div class="ntm">5 hours ago</div></div><div class="ud"></div></div>
+      <div class="ni2"><div class="nic2" style="background:var(--bg2)">✅</div><div style="flex:1"><div class="nt">Crop Analysis Complete</div><div class="nb">Wheat recommended with 92% suitability for your farm.</div><div class="ntm">Yesterday</div></div></div>
+      <div class="ni2"><div class="nic2" style="background:#E1F5FE">📋</div><div style="flex:1"><div class="nt">New Scheme Available</div><div class="nb">PM Fasal Bima Yojana open for Kharif 2025.</div><div class="ntm">2 days ago</div></div></div>
+    </div>
+
+    <div class="pc">
+
+      <!-- HOME TAB -->
+      <div id="tab-home" class="tab at">
+        <div class="cr">
+          <div class="dc"><div class="dch"><div class="dci fi g">🌾</div><span class="dct tu">↑ 92%</span></div><div class="dcv">Wheat</div><div class="dcl">Recommended Crop</div></div>
+          <div class="dc"><div class="dch"><div class="dci fi go">📈</div><span class="dct tu">↑ 18%</span></div><div class="dcv num">4.8 T</div><div class="dcl">Expected Yield / Acre</div></div>
+          <div class="dc"><div class="dch"><div class="dci fi g">💰</div><span class="dct tu">↑ 24%</span></div><div class="dcv num">₹1.2L</div><div class="dcl">Profit Estimate / Acre</div></div>
+          <div class="dc"><div class="dch"><div class="dci fi t">♻️</div><span class="dct tu">↑ 5pts</span></div><div class="dcv num">78/100</div><div class="dcl">Sustainability Score</div></div>
+        </div>
+        <div class="two-c">
+          <div class="pnl">
+            <div class="ph"><div><div class="pt2">Yield Forecast — This Season</div><div class="psub">Predicted vs Historical Average</div></div><span class="bdg bg2">On Track</span></div>
+            <div class="ca"><svg viewBox="0 0 500 180" style="width:100%;height:100%"><defs><linearGradient id="cg" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#2E7D32" stop-opacity=".25"/><stop offset="100%" stop-color="#2E7D32" stop-opacity="0"/></linearGradient></defs><line x1="0" y1="40" x2="500" y2="40" stroke="var(--bd2)" stroke-width="1"/><line x1="0" y1="90" x2="500" y2="90" stroke="var(--bd2)" stroke-width="1"/><line x1="0" y1="140" x2="500" y2="140" stroke="var(--bd2)" stroke-width="1"/><text x="10" y="36" fill="var(--tx3)" font-size="10">6T</text><text x="10" y="86" fill="var(--tx3)" font-size="10">4T</text><text x="10" y="136" fill="var(--tx3)" font-size="10">2T</text><path d="M60,130 L130,120 L200,105 L270,100 L350,90 L430,80 L490,85" fill="none" stroke="var(--gold)" stroke-width="2" stroke-dasharray="5,3" opacity=".7"/><path d="M60,115 C110,100 160,82 220,86 S310,68 370,60 S450,48 490,52 V165 H60Z" fill="url(#cg)"/><path d="M60,115 C110,100 160,82 220,86 S310,68 370,60 S450,48 490,52" fill="none" stroke="var(--green)" stroke-width="2.5"/><circle cx="220" cy="86" r="4" fill="var(--green)"/><circle cx="370" cy="60" r="4" fill="var(--green)"/><circle cx="490" cy="52" r="5" fill="var(--sur)" stroke="var(--green)" stroke-width="2"/><text x="55" y="173" fill="var(--tx3)" font-size="10">Mar</text><text x="120" y="173" fill="var(--tx3)" font-size="10">Apr</text><text x="185" y="173" fill="var(--tx3)" font-size="10">May</text><text x="250" y="173" fill="var(--tx3)" font-size="10">Jun</text><text x="320" y="173" fill="var(--tx3)" font-size="10">Jul</text><text x="390" y="173" fill="var(--tx3)" font-size="10">Aug</text><text x="460" y="173" fill="var(--tx3)" font-size="10">Sep</text><rect x="340" y="10" width="12" height="3" fill="var(--green)" rx="2"/><text x="356" y="17" fill="var(--tx3)" font-size="10">Predicted</text><line x1="418" y1="12" x2="430" y2="12" stroke="var(--gold)" stroke-width="2" stroke-dasharray="3,2"/><text x="434" y="17" fill="var(--tx3)" font-size="10">Historical</text></svg></div>
+          </div>
+          <div class="pnl">
+            <div class="ph"><div class="pt2">Active Alerts</div><span class="bdg br">3 Active</span></div>
+            <div class="al ald"><div class="al-ic">🌧️</div><div><div class="al-t">Heavy Rainfall Warning</div><div class="al-b">180mm expected next 48hrs. Prepare drainage channels.</div></div></div>
+            <div class="al alw"><div class="al-ic">🦠</div><div><div class="al-t">Disease Risk: Powdery Mildew</div><div class="al-b">72% probability. <span style="color:var(--green);cursor:pointer;font-weight:600" onclick="sw('disease',null)">View details →</span></div></div></div>
+            <div class="al als"><div class="al-ic">🌡️</div><div><div class="al-t">Optimal Temperature</div><div class="al-b">28°C — ideal for wheat growth this week.</div></div></div>
+          </div>
+        </div>
+        <div class="three-c">
+          <div class="pnl">
+            <div class="ph"><div class="pt2">Soil Health</div></div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div><div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:5px;color:var(--tx)"><span>Nitrogen (N)</span><span class="num" style="font-weight:700;color:var(--green)">78 kg/ha</span></div><div class="pb"><div class="pf" style="width:78%;background:var(--green)"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:5px;color:var(--tx)"><span>Phosphorus (P)</span><span class="num" style="font-weight:700;color:var(--gold)">45 kg/ha</span></div><div class="pb"><div class="pf" style="width:45%;background:var(--gold)"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:5px;color:var(--tx)"><span>Potassium (K)</span><span class="num" style="font-weight:700;color:var(--blue)">62 kg/ha</span></div><div class="pb"><div class="pf" style="width:62%;background:var(--blue)"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:5px;color:var(--tx)"><span>pH Level</span><span class="num" style="font-weight:700;color:var(--tx2)">6.8</span></div><div class="pb"><div class="pf" style="width:68%;background:var(--tx2)"></div></div></div>
+            </div>
+            <div style="margin-top:14px;padding:11px;background:var(--bg2);border-radius:10px;font-size:.78rem;color:var(--green);border:1px solid var(--bd)"><strong>Soil:</strong> Loamy · Good fertility · Suitable for wheat, mustard</div>
+          </div>
+          <div class="pnl">
+            <div class="ph"><div class="pt2">Today's Weather</div><span class="bdg bb">Punjab</span></div>
+            <div style="text-align:center;padding:8px 0"><div style="font-size:3rem;margin-bottom:5px">⛅</div><div class="num" style="font-size:2rem;font-weight:700;color:var(--tx)">28°C</div><div style="color:var(--tx3);font-size:.83rem;margin-top:3px">Partly Cloudy</div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px">
+              <div style="background:var(--sur2);border-radius:10px;padding:11px;text-align:center;border:1px solid var(--bd)"><div style="font-size:.7rem;color:var(--tx3)">Humidity</div><div class="num" style="font-weight:700;font-size:1.05rem;color:var(--blue)">68%</div></div>
+              <div style="background:var(--sur2);border-radius:10px;padding:11px;text-align:center;border:1px solid var(--bd)"><div style="font-size:.7rem;color:var(--tx3)">Rainfall</div><div class="num" style="font-weight:700;font-size:1.05rem;color:var(--blue)">12mm</div></div>
+              <div style="background:var(--sur2);border-radius:10px;padding:11px;text-align:center;border:1px solid var(--bd)"><div style="font-size:.7rem;color:var(--tx3)">Wind</div><div class="num" style="font-weight:700;font-size:1.05rem;color:var(--tx)">14 km/h</div></div>
+              <div style="background:var(--sur2);border-radius:10px;padding:11px;text-align:center;border:1px solid var(--bd)"><div style="font-size:.7rem;color:var(--tx3)">UV Index</div><div class="num" style="font-weight:700;font-size:1.05rem;color:var(--ora)">High</div></div>
+            </div>
+          </div>
+          <div class="pnl">
+            <div class="ph"><div class="pt2">My Crops</div><button class="btn bo" style="padding:5px 11px;font-size:.76rem" onclick="sw('crop',null)">+ Add</button></div>
+            <table><thead><tr><th>Crop</th><th>Season</th><th>Status</th></tr></thead><tbody>
+              <tr><td><strong>🌾 Wheat</strong></td><td style="color:var(--tx2)">Rabi 2025</td><td><span class="bdg bg2">Growing</span></td></tr>
+              <tr><td><strong>🌻 Mustard</strong></td><td style="color:var(--tx2)">Rabi 2025</td><td><span class="bdg bgo">Flowering</span></td></tr>
+              <tr><td><strong>🌽 Maize</strong></td><td style="color:var(--tx2)">Kharif 2024</td><td><span class="bdg bgr">Harvested</span></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CROP TAB -->
+      <div id="tab-crop" class="tab">
+        <div class="pnl" id="crop-form">
+          <h3 style="margin-bottom:5px;color:var(--tx)">🌱 Crop Recommendation Engine</h3>
+          <p style="color:var(--tx2);font-size:.855rem;margin-bottom:22px">Enter your farm's soil and climate data to get AI-powered crop recommendations.</p>
+          <div class="fg"><label class="fl">Soil Type</label>
+            <div class="soils">
+              <div class="sopt sel" onclick="selS(this)"><span>🟤</span>Loamy</div><div class="sopt" onclick="selS(this)"><span>🟡</span>Sandy</div>
+              <div class="sopt" onclick="selS(this)"><span>🔴</span>Clay</div><div class="sopt" onclick="selS(this)"><span>⚫</span>Silty</div>
+              <div class="sopt" onclick="selS(this)"><span>🖤</span>Black</div><div class="sopt" onclick="selS(this)"><span>🔵</span>Red</div>
+              <div class="sopt" onclick="selS(this)"><span>💙</span>Alluvial</div><div class="sopt" onclick="selS(this)"><span>🟠</span>Sandy Loam</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:14px">
+            <div class="fg"><div class="rh"><label class="fl" style="margin:0">Nitrogen (N)</label><span class="rv" id="nv">78</span></div><input class="ri" type="range" min="0" max="200" value="78" oninput="document.getElementById('nv').textContent=this.value"></div>
+            <div class="fg"><div class="rh"><label class="fl" style="margin:0">Phosphorus (P)</label><span class="rv" id="pv">45</span></div><input class="ri" type="range" min="0" max="200" value="45" oninput="document.getElementById('pv').textContent=this.value"></div>
+            <div class="fg"><div class="rh"><label class="fl" style="margin:0">Potassium (K)</label><span class="rv" id="kv">62</span></div><input class="ri" type="range" min="0" max="200" value="62" oninput="document.getElementById('kv').textContent=this.value"></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:4px">
+            <div class="fg"><div class="rh"><label class="fl" style="margin:0">Temperature (°C)</label><span class="rv" id="tv">28</span></div><input class="ri" type="range" min="0" max="50" value="28" oninput="document.getElementById('tv').textContent=this.value"></div>
+            <div class="fg"><div class="rh"><label class="fl" style="margin:0">Humidity (%)</label><span class="rv" id="hv" style="color:var(--blue)">68</span></div><input class="ri" type="range" min="0" max="100" value="68" oninput="document.getElementById('hv').textContent=this.value"></div>
+            <div class="fg"><div class="rh"><label class="fl" style="margin:0">Rainfall (mm)</label><span class="rv" id="rv2" style="color:var(--blue)">120</span></div><input class="ri" type="range" min="0" max="400" value="120" oninput="document.getElementById('rv2').textContent=this.value"></div>
+          </div>
+          <button class="btn bp" style="margin-top:10px;font-size:.9rem;padding:11px 22px" onclick="runCrop()">🔍 Generate Crop Recommendations</button>
+        </div>
+        <div class="anst" id="crop-an"><div class="lsp"></div><p id="an-txt">Running AI crop analysis…</p></div>
+        <div id="crop-res" style="display:none">
+          <div class="pnl" style="margin-bottom:20px">
+            <div class="ph"><div><div class="pt2">AI Recommendation Results</div><div class="psub">Loamy · N:78 P:45 K:62 · 28°C · 68% RH · 120mm Rainfall</div></div><button class="btn bo" style="padding:5px 12px;font-size:.78rem" onclick="resetCrop()">← Modify</button></div>
+            <div class="rg">
+              <div class="crc top" onclick="showDet('Wheat','🌾',92,58)"><div class="tb">🏆 Best Match</div><span class="cem">🌾</span><div class="cn">Wheat</div><div style="font-size:.78rem;color:var(--tx2);margin-bottom:6px">Suitability</div><div class="sn">92%</div><div class="pb" style="margin-top:7px"><div class="pf" style="width:92%;background:var(--green)"></div></div><div style="font-size:.75rem;color:var(--tx2);margin-top:7px">₹1.2L/ac est.</div></div>
+              <div class="crc" onclick="showDet('Mustard','🌼',87,45)"><span class="cem">🌼</span><div class="cn">Mustard</div><div style="font-size:.78rem;color:var(--tx2);margin-bottom:6px">Suitability</div><div class="sn">87%</div><div class="pb" style="margin-top:7px"><div class="pf" style="width:87%;background:var(--green)"></div></div><div style="font-size:.75rem;color:var(--tx2);margin-top:7px">₹95K/ac est.</div></div>
+              <div class="crc" onclick="showDet('Barley','🌿',79,22)"><span class="cem">🌿</span><div class="cn">Barley</div><div style="font-size:.78rem;color:var(--tx2);margin-bottom:6px">Suitability</div><div class="sn">79%</div><div class="pb" style="margin-top:7px"><div class="pf" style="width:79%;background:var(--gl)"></div></div><div style="font-size:.75rem;color:var(--tx2);margin-top:7px">₹68K/ac est.</div></div>
+              <div class="crc" onclick="showDet('Chickpea','🫘',74,30)"><span class="cem">🫘</span><div class="cn">Chickpea</div><div style="font-size:.78rem;color:var(--tx2);margin-bottom:6px">Suitability</div><div class="sn">74%</div><div class="pb" style="margin-top:7px"><div class="pf" style="width:74%;background:var(--gold)"></div></div><div style="font-size:.75rem;color:var(--tx2);margin-top:7px">₹82K/ac est.</div></div>
+              <div class="crc" onclick="showDet('Potato','🥔',68,18)"><span class="cem">🥔</span><div class="cn">Potato</div><div style="font-size:.78rem;color:var(--tx2);margin-bottom:6px">Suitability</div><div class="sn">68%</div><div class="pb" style="margin-top:7px"><div class="pf" style="width:68%;background:var(--gold)"></div></div><div style="font-size:.75rem;color:var(--tx2);margin-top:7px">₹1.1L/ac est.</div></div>
+            </div>
+          </div>
+          <div class="pnl" id="crop-det">
+            <div class="ph"><div class="pt2" id="det-t">🌾 Wheat — Detailed Analysis</div><span class="bdg bg2" id="det-b">92% Match</span></div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px">
+              <div style="background:var(--sur2);border-radius:12px;padding:13px;text-align:center;border:1px solid var(--bd)"><div style="font-size:.7rem;color:var(--tx3)">Yield/Acre</div><div class="num" style="font-size:1.15rem;font-weight:700;color:var(--green)">4.8 T</div></div>
+              <div style="background:var(--sur2);border-radius:12px;padding:13px;text-align:center;border:1px solid var(--bd)"><div style="font-size:.7rem;color:var(--tx3)">Market Price</div><div class="num" style="font-size:1.15rem;font-weight:700;color:var(--gold)">₹2,275/q</div></div>
+              <div style="background:var(--sur2);border-radius:12px;padding:13px;text-align:center;border:1px solid var(--bd)"><div style="font-size:.7rem;color:var(--tx3)">Water Need</div><div class="num" style="font-size:1.15rem;font-weight:700;color:var(--blue)">450 mm</div></div>
+              <div style="background:var(--sur2);border-radius:12px;padding:13px;text-align:center;border:1px solid var(--bd)"><div style="font-size:.7rem;color:var(--tx3)">Disease Risk</div><div class="num" style="font-size:1.15rem;font-weight:700" id="det-r">Medium</div></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+              <div><div style="font-weight:600;font-size:.855rem;margin-bottom:9px;color:var(--tx)">Recommended Fertilizers</div><div class="al ali"><div class="al-ic">🌿</div><div><div class="al-t">Urea: 120 kg/ha</div><div class="al-b">Apply in 3 splits: sowing, tillering, jointing</div></div></div><div class="al ali"><div class="al-ic">⚗️</div><div><div class="al-t">DAP: 60 kg/ha</div><div class="al-b">Apply at sowing for phosphorus boost</div></div></div></div>
+              <div><div style="font-weight:600;font-size:.855rem;margin-bottom:9px;color:var(--tx)">Disease Risks</div><div class="rc rc-m"><div class="ri2">🍂</div><div><div class="rn">Powdery Mildew</div><div class="rcr">Watch Feb–Mar</div></div><div class="rp">58%</div></div><div class="rc rc-l"><div class="ri2">🦠</div><div><div class="rn">Yellow Rust</div><div class="rcr">Low risk</div></div><div class="rp">22%</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- YIELD TAB -->
+      <div id="tab-yield" class="tab">
+        <div class="pnl" style="margin-bottom:18px">
+          <div class="ph"><div class="pt2">📊 Yield Prediction &amp; Profit Estimator</div></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
+            <div>
+              <div class="fg"><label class="fl">Crop Name</label><select class="fi2" id="y-crop" onchange="calcY()"><option>Wheat</option><option>Mustard</option><option>Rice</option><option>Maize</option><option>Cotton</option><option>Soybean</option><option>Sugarcane</option><option>Barley</option></select></div>
+              <div class="fg"><label class="fl">Farm Size (Acres)</label><input class="fi2" type="number" value="5" id="y-sz" oninput="calcY()" min="0.5" step="0.5"></div>
+              <div class="fg"><label class="fl">Region</label><select class="fi2"><option>Punjab</option><option>Haryana</option><option>Rajasthan</option><option>UP</option><option>MP</option></select></div>
+              <div class="fg"><label class="fl">Season</label><select class="fi2"><option>Rabi (Oct–Mar)</option><option>Kharif (Jun–Oct)</option><option>Zaid (Mar–Jun)</option></select></div>
+              <button class="btn bp" onclick="calcY()">Calculate Yield &amp; Profit</button>
+            </div>
+            <div class="pnl" style="background:var(--sur2);border:none;padding:20px">
+              <div style="text-align:center;margin-bottom:18px"><div style="font-size:.8rem;color:var(--tx3);margin-bottom:5px">Predicted Yield</div><div class="num" id="y-tot" style="font-size:2.3rem;font-weight:700;color:var(--green)">24.0 T</div><div style="font-size:.78rem;color:var(--tx3)" id="y-sub">For 5 acres of Wheat</div></div>
+              <div class="sep"></div>
+              <div class="pr"><span>Seed Cost</span><span class="pn" id="y-s">-₹15,000</span></div>
+              <div class="pr"><span>Fertilizer Cost</span><span class="pn" id="y-f">-₹22,000</span></div>
+              <div class="pr"><span>Irrigation Cost</span><span class="pn" id="y-w">-₹8,000</span></div>
+              <div class="pr"><span>Labour Cost</span><span class="pn" id="y-l">-₹25,000</span></div>
+              <div class="pr"><span>Market Revenue</span><span class="pp" id="y-rv">+₹5,28,000</span></div>
+              <div class="pr prt"><span>Net Profit</span><span class="pp" id="y-net">₹4,58,000</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="two-c">
+          <div class="pnl"><div class="ph"><div class="pt2">Historical Yield (Wheat)</div></div><div class="ca"><svg viewBox="0 0 500 160" style="width:100%;height:100%"><rect x="30" y="62" width="50" height="88" rx="5" fill="var(--bg2)"/><rect x="110" y="42" width="50" height="108" rx="5" fill="var(--bg2)"/><rect x="190" y="72" width="50" height="78" rx="5" fill="var(--bg2)"/><rect x="270" y="28" width="50" height="122" rx="5" fill="var(--bg2)"/><rect x="350" y="18" width="50" height="132" rx="5" fill="var(--green)"/><text x="55" y="55" fill="var(--tx3)" font-size="10" text-anchor="middle">3.2T</text><text x="135" y="35" fill="var(--tx3)" font-size="10" text-anchor="middle">3.8T</text><text x="215" y="65" fill="var(--tx3)" font-size="10" text-anchor="middle">3.5T</text><text x="295" y="21" fill="var(--tx3)" font-size="10" text-anchor="middle">4.2T</text><text x="375" y="11" fill="var(--green)" font-size="10" text-anchor="middle" font-weight="700">4.8T ★</text><text x="55" y="155" fill="var(--tx3)" font-size="10" text-anchor="middle">2021</text><text x="135" y="155" fill="var(--tx3)" font-size="10" text-anchor="middle">2022</text><text x="215" y="155" fill="var(--tx3)" font-size="10" text-anchor="middle">2023</text><text x="295" y="155" fill="var(--tx3)" font-size="10" text-anchor="middle">2024</text><text x="375" y="155" fill="var(--green)" font-size="10" text-anchor="middle" font-weight="700">2025</text></svg></div></div>
+          <div class="pnl"><div class="ph"><div class="pt2">Crop Rotation Planner</div></div>
+            <div style="display:flex;flex-direction:column;gap:9px">
+              <div style="display:flex;align-items:center;gap:11px;padding:11px;background:var(--bg2);border-radius:10px;border:1px solid var(--bd)"><div style="font-size:1.3rem">🌾</div><div><div style="font-weight:600;font-size:.855rem;color:var(--tx)">Current: Wheat (Rabi 2025)</div><div style="font-size:.76rem;color:var(--tx2)">Oct planting · Mar harvest</div></div><span class="bdg bg2" style="margin-left:auto">Active</span></div>
+              <div style="display:flex;align-items:center;gap:11px;padding:11px;background:var(--sur2);border-radius:10px;border:1px solid var(--bd)"><div style="font-size:1.3rem">🌿</div><div><div style="font-weight:600;font-size:.855rem;color:var(--tx)">Next: Moong Dal (Zaid)</div><div style="font-size:.76rem;color:var(--tx2)">Nitrogen replenishment</div></div><span class="bdg bb" style="margin-left:auto">Recommended</span></div>
+              <div style="display:flex;align-items:center;gap:11px;padding:11px;background:var(--sur2);border-radius:10px;border:1px solid var(--bd)"><div style="font-size:1.3rem">🌾</div><div><div style="font-weight:600;font-size:.855rem;color:var(--tx)">Kharif 2025: Rice or Maize</div><div style="font-size:.76rem;color:var(--tx2)">Monitor monsoon before deciding</div></div><span class="bdg bgr" style="margin-left:auto">Planned</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLIMATE TAB -->
+      <div id="tab-climate" class="tab">
+        <div class="whero">
+          <div class="wm"><div><div style="opacity:.75;font-size:.83rem;margin-bottom:3px">📍 Ludhiana, Punjab · Updated 15 min ago</div><div style="display:flex;align-items:flex-start;gap:11px"><div style="font-size:3.8rem">⛅</div><div><div class="wt">28°C</div><div style="opacity:.85;font-size:1rem">Partly Cloudy</div></div></div></div><div><div class="al alw" style="background:rgba(255,152,0,.15);border-color:rgba(255,152,0,.3)"><div class="al-ic">⚠️</div><div><div class="al-t" style="color:#fff">Drought Risk: Moderate</div><div class="al-b" style="color:rgba(255,255,255,.75)">Rainfall 23% below seasonal average</div></div></div></div></div>
+          <div class="wmeta"><div class="wmi"><div class="wmv">68%</div><div class="wml">Humidity</div></div><div class="wmi"><div class="wmv">14 km/h</div><div class="wml">Wind</div></div><div class="wmi"><div class="wmv">12 mm</div><div class="wml">Today Rainfall</div></div><div class="wmi"><div class="wmv">32°C</div><div class="wml">Max Today</div></div></div>
+        </div>
+        <div class="pnl" style="margin-bottom:18px"><div class="ph"><div class="pt2">7-Day Forecast</div></div>
+          <div class="frow">
+            <div class="fcard"><div class="fd">MON</div><div class="fic">⛅</div><div class="fhi">28°</div><div class="flo">18°</div></div>
+            <div class="fcard"><div class="fd">TUE</div><div class="fic">🌧️</div><div class="fhi">24°</div><div class="flo">16°</div></div>
+            <div class="fcard"><div class="fd">WED</div><div class="fic">🌧️</div><div class="fhi">22°</div><div class="flo">15°</div></div>
+            <div class="fcard" style="border-color:var(--blue)"><div class="fd" style="color:var(--blue)">THU</div><div class="fic">⛈️</div><div class="fhi">21°</div><div class="flo">14°</div></div>
+            <div class="fcard"><div class="fd">FRI</div><div class="fic">🌦️</div><div class="fhi">25°</div><div class="flo">17°</div></div>
+            <div class="fcard"><div class="fd">SAT</div><div class="fic">🌤️</div><div class="fhi">29°</div><div class="flo">19°</div></div>
+            <div class="fcard"><div class="fd">SUN</div><div class="fic">☀️</div><div class="fhi">32°</div><div class="flo">21°</div></div>
+          </div>
+        </div>
+        <div class="two-c">
+          <div class="pnl"><div class="ph"><div class="pt2">Rainfall Trend (6 Months)</div></div><div class="ca"><svg viewBox="0 0 500 180" style="width:100%;height:100%"><defs><linearGradient id="rg" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#0288D1" stop-opacity=".3"/><stop offset="100%" stop-color="#0288D1" stop-opacity="0"/></linearGradient></defs><line x1="0" y1="40" x2="500" y2="40" stroke="var(--bd2)" stroke-width="1"/><line x1="0" y1="90" x2="500" y2="90" stroke="var(--bd2)" stroke-width="1"/><line x1="0" y1="140" x2="500" y2="140" stroke="var(--bd2)" stroke-width="1"/><path d="M40,130 C80,110 110,50 160,60 S220,90 280,70 S360,30 430,40 V155 H40Z" fill="url(#rg)"/><path d="M40,130 C80,110 110,50 160,60 S220,90 280,70 S360,30 430,40" fill="none" stroke="#0288D1" stroke-width="2.5"/><text x="35" y="170" fill="var(--tx3)" font-size="10" text-anchor="middle">Aug</text><text x="115" y="170" fill="var(--tx3)" font-size="10" text-anchor="middle">Sep</text><text x="195" y="170" fill="var(--tx3)" font-size="10" text-anchor="middle">Oct</text><text x="275" y="170" fill="var(--tx3)" font-size="10" text-anchor="middle">Nov</text><text x="355" y="170" fill="var(--tx3)" font-size="10" text-anchor="middle">Dec</text><text x="430" y="170" fill="var(--tx3)" font-size="10" text-anchor="middle">Jan</text></svg></div></div>
+          <div class="pnl"><div class="ph"><div class="pt2">Climate Risk Summary</div></div>
+            <div style="display:flex;flex-direction:column;gap:11px">
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:.8rem;color:var(--tx)"><span>🔥 Heatwave Risk</span><span class="bdg bgo">Moderate</span></div><div class="pb"><div class="pf" style="width:55%;background:var(--ora)"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:.8rem;color:var(--tx)"><span>🌵 Drought Risk</span><span class="bdg br">High</span></div><div class="pb"><div class="pf" style="width:72%;background:var(--red)"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:.8rem;color:var(--tx)"><span>❄️ Frost Risk</span><span class="bdg bg2">Low</span></div><div class="pb"><div class="pf" style="width:18%;background:var(--blue)"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:.8rem;color:var(--tx)"><span>🌊 Flood Risk</span><span class="bdg bgo">Moderate</span></div><div class="pb"><div class="pf" style="width:40%;background:var(--gold)"></div></div></div>
+            </div>
+            <div class="al ali" style="margin-top:14px"><div class="al-ic">💡</div><div><div class="al-t">AI Tip</div><div class="al-b">Consider drought-tolerant wheat varieties (HD-2781) given current moisture deficit.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DISEASE TAB -->
+      <div id="tab-disease" class="tab">
+        <div class="two-c">
+          <div>
+            <div class="pnl" style="margin-bottom:18px">
+              <div class="ph"><div class="pt2">🔬 Disease Risk Assessment</div></div>
+              <div class="fg"><label class="fl">Crop</label><select class="fi2"><option>Wheat</option><option>Rice</option><option>Cotton</option><option>Maize</option><option>Mustard</option></select></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div class="fg"><div class="rh"><label class="fl" style="margin:0">Humidity (%)</label><span class="rv" id="dh">68</span></div><input class="ri" type="range" min="0" max="100" value="68" oninput="document.getElementById('dh').textContent=this.value"></div>
+                <div class="fg"><div class="rh"><label class="fl" style="margin:0">Temperature (°C)</label><span class="rv" id="dt">28</span></div><input class="ri" type="range" min="0" max="50" value="28" oninput="document.getElementById('dt').textContent=this.value"></div>
+              </div>
+              <button class="btn bp" onclick="return false">Run Disease Prediction</button>
+            </div>
+            <div class="pnl"><div class="ph"><div class="pt2">Detected Risks</div><span class="bdg br">2 High</span></div>
+              <div class="rc rc-h"><div class="ri2">🍂</div><div><div class="rn">Powdery Mildew</div><div class="rcr">Wheat · High Humidity</div></div><div class="rp">72%</div></div>
+              <div class="rc rc-m"><div class="ri2">🟡</div><div><div class="rn">Yellow Rust</div><div class="rcr">Wheat · Moderate</div></div><div class="rp">45%</div></div>
+              <div class="rc rc-l"><div class="ri2">🦠</div><div><div class="rn">Loose Smut</div><div class="rcr">Wheat · Low</div></div><div class="rp">18%</div></div>
+            </div>
+          </div>
+          <div class="pnl"><div class="ph"><div class="pt2">Prevention &amp; Treatment</div></div>
+            <div style="margin-bottom:18px"><div style="font-weight:700;font-size:.855rem;color:var(--red);margin-bottom:9px">🔴 Powdery Mildew — Immediate Action</div><div class="al ald"><div class="al-ic">⚡</div><div><div class="al-t">Spray Fungicide Now</div><div class="al-b">Propiconazole 25 EC @ 0.1% at 7-10 day intervals</div></div></div><div class="al alw"><div class="al-ic">🌬️</div><div><div class="al-t">Improve Air Circulation</div><div class="al-b">Thin dense canopy. Avoid overhead irrigation.</div></div></div><div class="al ali"><div class="al-ic">🔍</div><div><div class="al-t">Monitor Weekly</div><div class="al-b">Check lower leaf surfaces every 7 days.</div></div></div></div>
+            <div class="sep"></div>
+            <div><div style="font-weight:700;font-size:.855rem;color:var(--ora);margin-bottom:9px">🟡 Yellow Rust — Preventive</div><div class="al alw"><div class="al-ic">💊</div><div><div class="al-t">Apply Mancozeb</div><div class="al-b">Mancozeb 75 WP @ 2 kg/ha as protective spray</div></div></div><div class="al als"><div class="al-ic">🌡️</div><div><div class="al-t">Temperature Watch</div><div class="al-b">Risk reduces when temp exceeds 25°C.</div></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- IRRIGATION TAB -->
+      <div id="tab-irrigation" class="tab">
+        <div class="three-c">
+          <div class="pnl"><div class="ph"><div class="pt2">💧 Water Requirement</div></div>
+            <div style="text-align:center;margin-bottom:16px">
+              <svg viewBox="0 0 120 120" width="120" height="120" style="margin:0 auto;display:block"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--bd2)" stroke-width="10"/><circle cx="60" cy="60" r="50" fill="none" stroke="var(--blue)" stroke-width="10" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="94" style="transform-origin:60px 60px;transform:rotate(-90deg)"/><text x="60" y="58" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="18" fill="var(--blue)">70%</text><text x="60" y="72" text-anchor="middle" font-size="9" fill="var(--tx3)">of need met</text></svg>
+              <div class="num" style="font-size:1.45rem;font-weight:700;color:var(--blue);margin-top:10px">450 mm</div>
+              <div style="font-size:.76rem;color:var(--tx3)">Total season requirement</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px;font-size:.8rem">
+              <div style="display:flex;justify-content:space-between;color:var(--tx)"><span>Given So Far</span><span class="num" style="color:var(--blue);font-weight:700">315 mm</span></div>
+              <div style="display:flex;justify-content:space-between;color:var(--tx)"><span>Remaining</span><span class="num" style="color:var(--ora);font-weight:700">135 mm</span></div>
+              <div style="display:flex;justify-content:space-between;color:var(--tx)"><span>Drought Risk</span><span class="bdg bgo">Moderate</span></div>
+            </div>
+          </div>
+          <div class="pnl" style="grid-column:span 2"><div class="ph"><div class="pt2">Irrigation Schedule — Next 2 Weeks</div><span class="bdg bb">Drip Recommended</span></div>
+            <div class="srow"><div class="sday">Mon 3</div><div class="sbw"><div class="sb" style="width:60%"></div></div><div class="sa">30 mm</div></div>
+            <div class="srow"><div class="sday">Wed 5</div><div class="sbw"><div class="sb" style="width:40%"></div></div><div class="sa">20 mm</div></div>
+            <div class="srow"><div class="sday">Fri 7</div><div class="sbw"><div class="sb" style="width:30%"></div></div><div class="sa">15 mm</div></div>
+            <div class="srow"><div class="sday">Mon 10</div><div class="sbw"><div class="sb" style="width:70%"></div></div><div class="sa">35 mm</div></div>
+            <div class="srow"><div class="sday">Thu 13</div><div class="sbw"><div class="sb" style="width:50%"></div></div><div class="sa">25 mm</div></div>
+            <div class="srow"><div class="sday">Sat 15</div><div class="sbw"><div class="sb" style="width:20%"></div></div><div class="sa">10 mm</div></div>
+            <div class="al ali" style="margin-top:14px"><div class="al-ic">🤖</div><div><div class="al-t">AI Recommendation</div><div class="al-b">Increase frequency by 20% this week. Skip Thursday — heavy rainfall expected.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUSTAINABILITY TAB -->
+      <div id="tab-sustainability" class="tab">
+        <div class="three-c">
+          <div class="susc">
+            <div style="font-size:.83rem;opacity:.78;margin-bottom:7px">Your Sustainability Score</div>
+            <svg viewBox="0 0 120 120" width="110" height="110" style="margin:14px auto;display:block"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10"/><circle cx="60" cy="60" r="50" fill="none" stroke="#F9A825" stroke-width="10" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="69" style="transform-origin:60px 60px;transform:rotate(-90deg)"/></svg>
+            <div class="suss">78</div>
+            <div style="opacity:.78;margin-top:4px">out of 100 — Good</div>
+            <div style="margin-top:14px;display:flex;gap:14px;justify-content:center"><div style="text-align:center"><div style="font-size:1.05rem;font-weight:700">↑5</div><div style="font-size:.7rem;opacity:.7">pts this month</div></div><div style="text-align:center"><div style="font-size:1.05rem;font-weight:700">Top 30%</div><div style="font-size:.7rem;opacity:.7">of farmers</div></div></div>
+          </div>
+          <div class="pnl"><div class="ph"><div class="pt2">Carbon Footprint</div><span class="bdg bgo">Medium</span></div>
+            <div style="text-align:center;margin-bottom:14px"><div class="num" style="font-size:1.9rem;font-weight:700;color:var(--ora)">2.4 T</div><div style="font-size:.76rem;color:var(--tx3)">CO₂e per acre per season</div></div>
+            <div style="display:flex;flex-direction:column;gap:9px;font-size:.8rem">
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;color:var(--tx)"><span>Fertilizer</span><span style="color:var(--red)">1.1T CO₂</span></div><div class="pb"><div class="pf" style="width:46%;background:var(--red)"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;color:var(--tx)"><span>Irrigation</span><span style="color:var(--ora)">0.7T CO₂</span></div><div class="pb"><div class="pf" style="width:29%;background:var(--ora)"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;color:var(--tx)"><span>Machinery</span><span style="color:var(--gold)">0.6T CO₂</span></div><div class="pb"><div class="pf" style="width:25%;background:var(--gold)"></div></div></div>
+            </div>
+            <div class="al als" style="margin-top:13px"><div class="al-ic">💡</div><div><div class="al-b">Switch to solar pump → cut 0.4T CO₂</div></div></div>
+          </div>
+          <div class="pnl"><div class="ph"><div class="pt2">Resource Usage</div></div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="background:var(--sur2);border-radius:12px;padding:13px;border:1px solid var(--bd)"><div style="font-size:.72rem;color:var(--tx3);margin-bottom:3px">Water Usage</div><div class="num" style="font-size:1.45rem;font-weight:700;color:var(--blue)">450 mm</div><div style="font-size:.73rem;color:var(--green)">vs 520mm avg → 13% less ✓</div></div>
+              <div style="background:var(--sur2);border-radius:12px;padding:13px;border:1px solid var(--bd)"><div style="font-size:.72rem;color:var(--tx3);margin-bottom:3px">Fertilizer Usage</div><div class="num" style="font-size:1.45rem;font-weight:700;color:var(--ora)">285 kg/ha</div><div style="font-size:.73rem;color:var(--red)">vs 250kg recommended → 14% over ↑</div></div>
+              <div class="al alw"><div class="al-ic">⚠️</div><div><div class="al-b">Reduce urea by 15kg/ha → +8 pts on score</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI TAB -->
+      <div id="tab-ai" class="tab">
+        <div class="pnl" style="padding:0;overflow:hidden">
+          <div style="padding:14px 18px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:11px;background:var(--sur)">
+            <div style="width:36px;height:36px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.05rem">🤖</div>
+            <div><div style="font-weight:700;font-size:.88rem;color:var(--tx)">SmartHarvest AI Assistant</div><div style="font-size:.7rem;color:var(--green)">● Online · Multilingual Support</div></div>
+            <div style="margin-left:auto;font-size:.76rem;color:var(--tx3)">Hindi / English / Punjabi</div>
+          </div>
+          <div class="cwrap">
+            <div class="cmsgs" id="chat-msgs">
+              <div class="cmsg ai"><div class="mav mav-a">🌾</div><div class="mb2"><strong>Namaste! 🙏</strong><br><br>I can help with crop recommendations, fertilizer guidance, pest management, irrigation schedules, government schemes, and market prices. Ask anything in Hindi or English!</div></div>
+            </div>
+            <div class="cia">
+              <div class="cchips">
+                <div class="cchip" onclick="sendP(this.textContent)">🌾 Best crop for my soil?</div>
+                <div class="cchip" onclick="sendP(this.textContent)">💊 Wheat disease treatment</div>
+                <div class="cchip" onclick="sendP(this.textContent)">💧 Rice water requirement</div>
+                <div class="cchip" onclick="sendP(this.textContent)">📋 PM Kisan eligibility</div>
+                <div class="cchip" onclick="sendP(this.textContent)">📈 Current wheat MSP</div>
+              </div>
+              <div class="cirow">
+                <textarea class="cinp" id="ci" placeholder="Ask about crops, pests, schemes…" rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendC()}"></textarea>
+                <button class="btn bp" onclick="sendC()">Send ↑</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MARKETPLACE TAB -->
+      <div id="tab-marketplace" class="tab">
+        <div style="display:flex;gap:11px;margin-bottom:18px;align-items:center;flex-wrap:wrap">
+          <input class="fi2" style="max-width:280px" placeholder="🔍 Search stores…">
+          <select class="fi2" style="max-width:190px"><option>All Types</option><option>Seed Store</option><option>Fertilizer Shop</option><option>Equipment</option><option>Pesticide</option></select>
+          <span style="font-size:.83rem;color:var(--tx3)">📍 Within 25km of Ludhiana</span>
+        </div>
+        <div class="sgrid">
+          <div class="scard"><span class="bdg bg2">🌱 Seed Store</span><div class="sn2">Punjab Agro Seeds</div><div class="sl">📍 Gill Rd, Ludhiana</div><div class="sp">📞 +91 98765-11234</div><div style="font-family:Montserrat;font-size:.83rem;font-weight:700;color:var(--blue)">3.2 km away</div><div class="sacts"><button class="btn bo" style="padding:6px 11px;font-size:.76rem;flex:1">Directions</button><button class="btn bp" style="padding:6px 11px;font-size:.76rem;flex:1">Call</button></div></div>
+          <div class="scard"><span class="bdg bb">⚗️ Fertilizer Shop</span><div class="sn2">Kisan Fertilizers Pvt.</div><div class="sl">📍 PAU Road, Ludhiana</div><div class="sp">📞 +91 87654-22345</div><div style="font-family:Montserrat;font-size:.83rem;font-weight:700;color:var(--blue)">5.8 km away</div><div class="sacts"><button class="btn bo" style="padding:6px 11px;font-size:.76rem;flex:1">Directions</button><button class="btn bp" style="padding:6px 11px;font-size:.76rem;flex:1">Call</button></div></div>
+          <div class="scard"><span class="bdg bgo">🚜 Equipment Dealer</span><div class="sn2">Green Harvest Machinery</div><div class="sl">📍 GT Road, Khanna</div><div class="sp">📞 +91 76543-33456</div><div style="font-family:Montserrat;font-size:.83rem;font-weight:700;color:var(--blue)">12.4 km away</div><div class="sacts"><button class="btn bo" style="padding:6px 11px;font-size:.76rem;flex:1">Directions</button><button class="btn bp" style="padding:6px 11px;font-size:.76rem;flex:1">Call</button></div></div>
+          <div class="scard"><span class="bdg br">🧪 Pesticide Shop</span><div class="sn2">Crop Care Solutions</div><div class="sl">📍 Focal Point, Ludhiana</div><div class="sp">📞 +91 65432-44567</div><div style="font-family:Montserrat;font-size:.83rem;font-weight:700;color:var(--blue)">7.1 km away</div><div class="sacts"><button class="btn bo" style="padding:6px 11px;font-size:.76rem;flex:1">Directions</button><button class="btn bp" style="padding:6px 11px;font-size:.76rem;flex:1">Call</button></div></div>
+          <div class="scard"><span class="bdg bg2">🌱 Seed Store</span><div class="sn2">National Seeds Corp</div><div class="sl">📍 Model Town, Ludhiana</div><div class="sp">📞 +91 54321-55678</div><div style="font-family:Montserrat;font-size:.83rem;font-weight:700;color:var(--blue)">8.9 km away</div><div class="sacts"><button class="btn bo" style="padding:6px 11px;font-size:.76rem;flex:1">Directions</button><button class="btn bp" style="padding:6px 11px;font-size:.76rem;flex:1">Call</button></div></div>
+          <div class="scard"><span class="bdg bb">⚗️ Fertilizer Shop</span><div class="sn2">Jai Kisan Agro Center</div><div class="sl">📍 Doraha, Ludhiana</div><div class="sp">📞 +91 43210-66789</div><div style="font-family:Montserrat;font-size:.83rem;font-weight:700;color:var(--blue)">14.2 km away</div><div class="sacts"><button class="btn bo" style="padding:6px 11px;font-size:.76rem;flex:1">Directions</button><button class="btn bp" style="padding:6px 11px;font-size:.76rem;flex:1">Call</button></div></div>
+        </div>
+      </div>
+
+      <!-- SCHEMES TAB -->
+      <div id="tab-schemes" class="tab">
+        <div class="pnl" style="margin-bottom:18px"><div style="display:flex;gap:11px;flex-wrap:wrap"><select class="fi2" style="max-width:190px"><option>Punjab</option><option>Rajasthan</option><option>All States</option></select><select class="fi2" style="max-width:190px"><option>All Types</option><option>Subsidy</option><option>Insurance</option><option>Loan</option></select><input class="fi2" style="max-width:260px" placeholder="Search schemes…"></div></div>
+        <div class="schc"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:7px"><div class="scn">PM Fasal Bima Yojana (PMFBY)</div><span class="bdg bg2">Insurance</span></div><p class="scd">Comprehensive crop insurance covering non-preventable natural risks. Premium as low as 1.5% for Rabi, 2% for Kharif crops.</p><div class="sce">📋 All farmers growing notified crops. Loanee farmers compulsory; non-loanee voluntary.</div><div style="display:flex;gap:9px"><button class="btn bp" style="padding:7px 15px;font-size:.8rem">Apply Now →</button><button class="btn bo" style="padding:7px 15px;font-size:.8rem">Learn More</button></div></div>
+        <div class="schc"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:7px"><div class="scn">PM-KISAN Samman Nidhi</div><span class="bdg bb">Direct Transfer</span></div><p class="scd">₹6,000/year direct income support in three equal installments of ₹2,000 directly to bank accounts.</p><div class="sce">📋 Landholding farmers. Family income &lt; ₹10,000/month from other sources.</div><div style="display:flex;gap:9px"><button class="btn bp" style="padding:7px 15px;font-size:.8rem">Check Status →</button><button class="btn bo" style="padding:7px 15px;font-size:.8rem">Learn More</button></div></div>
+        <div class="schc"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:7px"><div class="scn">Kisan Credit Card (KCC)</div><span class="bdg bgo">Loan</span></div><p class="scd">Short-term credit at 7% p.a. for crop cultivation and post-harvest expenses. Credit limit up to ₹3 lakh.</p><div class="sce">📋 Farmers, tenant farmers, oral lessees, sharecroppers.</div><div style="display:flex;gap:9px"><button class="btn bp" style="padding:7px 15px;font-size:.8rem">Apply at Bank →</button><button class="btn bo" style="padding:7px 15px;font-size:.8rem">Learn More</button></div></div>
+        <div class="schc"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:7px"><div class="scn">Punjab Agriculture Subsidy</div><span class="bdg bg2">Subsidy</span></div><p class="scd">Subsidy on seeds (50%), micro-irrigation (55%), solar pumps (75%), and precision farming tools.</p><div class="sce">📋 Registered Punjab farmers. Annual family income &lt; ₹4 lakh.</div><div style="display:flex;gap:9px"><button class="btn bp" style="padding:7px 15px;font-size:.8rem">Apply Online →</button><button class="btn bo" style="padding:7px 15px;font-size:.8rem">Learn More</button></div></div>
+      </div>
+
+      <!-- PROFILE TAB -->
+      <div id="tab-profile" class="tab">
+        <div class="ph2">
+          <div class="pav" id="pr-av">RK</div>
+          <div><div class="pnm" id="pr-nm">Rajesh Kumar</div><div class="psi">Member since January 2024 · Punjab</div><div class="psts"><div class="pst"><div class="num">12</div><p>Predictions</p></div><div class="pst"><div class="num">3</div><p>Farms</p></div><div class="pst"><div class="num">7</div><p>Reports</p></div><div class="pst"><div class="num">78</div><p>Sustainability</p></div></div></div>
+          <button class="btn bo" style="margin-left:auto">Edit Profile</button>
+        </div>
+        <div class="two-c">
+          <div class="pnl">
+            <div class="ph"><div class="pt2">Personal Information</div></div>
+            <div class="fr"><div class="fg"><label class="fl">Full Name</label><input class="fi2" id="pf-n" value="Rajesh Kumar"></div><div class="fg"><label class="fl">Phone</label><input class="fi2" value="+91 98765 43210"></div></div>
+            <div class="fg"><label class="fl">Email</label><input class="fi2" value="rajesh@smartharvest.in" type="email"></div>
+            <div class="fr"><div class="fg"><label class="fl">State</label><select class="fi2"><option>Punjab</option></select></div><div class="fg"><label class="fl">Language</label><select class="fi2"><option>Punjabi</option><option>Hindi</option><option>English</option></select></div></div>
+            <button class="btn bp" style="width:fit-content;margin-top:4px" onclick="saveProf(this)">Save Changes</button>
+          </div>
+          <div>
+            <div class="pnl" style="margin-bottom:14px">
+              <div class="ph"><div class="pt2">Farm Profiles</div><button class="btn bo" style="padding:4px 11px;font-size:.76rem">+ Add</button></div>
+              <div style="display:flex;flex-direction:column;gap:9px">
+                <div style="padding:11px;background:var(--sur2);border-radius:10px;border:1px solid var(--bd)"><div style="font-weight:600;font-size:.855rem;color:var(--tx)">🌾 Main Farm — Village Gill</div><div style="font-size:.76rem;color:var(--tx2);margin-top:3px">5.5 Acres · Loamy · Ludhiana</div></div>
+                <div style="padding:11px;background:var(--sur2);border-radius:10px;border:1px solid var(--bd)"><div style="font-weight:600;font-size:.855rem;color:var(--tx)">🌻 Mustard Plot — Khanna</div><div style="font-size:.76rem;color:var(--tx2);margin-top:3px">2.2 Acres · Sandy Loam · Khanna</div></div>
+              </div>
+            </div>
+            <div class="pnl">
+              <div class="ph"><div class="pt2">Saved Reports</div></div>
+              <table><thead><tr><th>Report</th><th>Date</th><th></th></tr></thead><tbody>
+                <tr><td style="color:var(--tx)">Crop Recommendation</td><td style="color:var(--tx2)">Jan 2025</td><td><button class="btn bg" style="padding:3px 9px;font-size:.73rem">↓</button></td></tr>
+                <tr><td style="color:var(--tx)">Yield Analysis</td><td style="color:var(--tx2)">Dec 2024</td><td><button class="btn bg" style="padding:3px 9px;font-size:.73rem">↓</button></td></tr>
+                <tr><td style="color:var(--tx)">Sustainability</td><td style="color:var(--tx2)">Nov 2024</td><td><button class="btn bg" style="padding:3px 9px;font-size:.73rem">↓</button></td></tr>
+              </tbody></table>
+            </div>
+          </div>
+        </div>
+        <div class="pnl"><div class="ph"><div class="pt2">Account Settings</div></div>
+          <div style="display:flex;gap:11px;flex-wrap:wrap">
+            <button class="btn bo">🔔 Notifications</button>
+            <button class="btn bo">🔒 Change Password</button>
+            <button class="btn bo">📥 Export Data</button>
+            <button class="btn bdanger" onclick="goto('landing')">← Log Out</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /pc -->
+  </div><!-- /mc2 -->
+</div><!-- /dashboard -->
+
+<script>
+/* ══════ ROUTING ══════ */
+const U={name:'Rajesh Kumar',init:'RK',state:'Punjab'};
+function goto(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  const el=document.getElementById('page-'+p);
+  if(el){el.classList.add('active');window.scrollTo(0,0);}
+}
+function goDash(tab){
+  goto('dashboard');
+  if(tab){
+    const ni=document.querySelector('.ni[onclick*="\''+tab+'\'"]');
+    sw(tab,ni||null);
+  } else {
+    sw('home',document.querySelector('.ni'));
+  }
+}
+function scrollSec(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});}
+
+/* ══════ TABS ══════ */
+const TITLES={home:'Dashboard',crop:'Crop Recommendation',yield:'Yield Prediction',climate:'Climate Intelligence',disease:'Disease Analysis',irrigation:'Irrigation Planner',sustainability:'Sustainability Dashboard',ai:'AI Assistant',marketplace:'Marketplace',schemes:'Government Schemes',profile:'My Profile'};
+function sw(name,el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('at'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('act'));
+  const tab=document.getElementById('tab-'+name);
+  if(tab)tab.classList.add('at');
+  if(el)el.classList.add('act');
+  else{document.querySelectorAll('.ni').forEach(n=>{if(n.getAttribute('onclick')&&n.getAttribute('onclick').includes("'"+name+"'"))n.classList.add('act');});}
+  const pt=document.getElementById('pg-title');
+  if(pt)pt.textContent=TITLES[name]||name;
+  closeNotif();
+}
+
+/* ══════ THEME ══════ */
+function toggleTheme(){
+  const h=document.documentElement;
+  const dk=h.getAttribute('data-theme')==='dark';
+  h.setAttribute('data-theme',dk?'light':'dark');
+  const ic=dk?'🌙':'☀️';
+  ['tb1','tb2'].forEach(id=>{const b=document.getElementById(id);if(b)b.textContent=ic;});
+  localStorage.setItem('sh-theme',dk?'light':'dark');
+}
+(function(){
+  const s=localStorage.getItem('sh-theme');
+  if(s==='dark'){
+    document.documentElement.setAttribute('data-theme','dark');
+    document.querySelectorAll('#tb1,#tb2').forEach(b=>{if(b)b.textContent='☀️';});
+  }
+})();
+
+/* ══════ AUTH ══════ */
+function doSignup(){
+  const name=document.getElementById('su-name').value.trim();
+  const phone=document.getElementById('su-phone').value.trim();
+  const email=document.getElementById('su-email').value.trim();
+  const state=document.getElementById('su-state').value;
+  const pass=document.getElementById('su-pass').value;
+  const err=document.getElementById('su-err'),suc=document.getElementById('su-suc');
+  if(!name||!phone||!email.includes('@')||!state||pass.length<8){err.style.display='block';suc.style.display='none';return;}
+  err.style.display='none';suc.style.display='block';
+  U.name=name;U.state=state;
+  U.init=name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  setTimeout(()=>{syncUser();goDash();},1400);
+}
+function doLogin(){
+  const em=document.getElementById('li-em').value.trim();
+  const pw=document.getElementById('li-pw').value;
+  const err=document.getElementById('li-err');
+  if(!em||!pw){err.style.display='block';return;}
+  err.style.display='none';goDash();
+}
+function syncUser(){
+  ['d-av','pr-av'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=U.init;});
+  ['d-nm','pr-nm'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=U.name;});
+}
+function saveProf(btn){
+  const n=document.getElementById('pf-n').value.trim();
+  if(n){U.name=n;U.init=n.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);syncUser();btn.textContent='✅ Saved!';setTimeout(()=>btn.textContent='Save Changes',2000);}
+}
+
+/* ══════ NOTIFICATIONS ══════ */
+function toggleNotif(){document.getElementById('npnl').classList.toggle('open');}
+function closeNotif(){document.getElementById('npnl').classList.remove('open');}
+function clearN(){document.querySelectorAll('.ud').forEach(d=>d.remove());const nd=document.getElementById('ndot');if(nd)nd.remove();}
+document.addEventListener('click',e=>{
+  const p=document.getElementById('npnl');
+  if(p&&!p.contains(e.target)&&!e.target.closest('.ibtn'))p.classList.remove('open');
+});
+
+/* ══════ CROP AI ══════ */
+function selS(el){document.querySelectorAll('.sopt').forEach(s=>s.classList.remove('sel'));el.classList.add('sel');}
+function runCrop(){
+  document.getElementById('crop-form').style.display='none';
+  document.getElementById('crop-res').style.display='none';
+  const an=document.getElementById('crop-an');an.style.display='block';
+  const msgs=['Running AI crop analysis…','Matching soil profile to database…','Computing suitability scores…','Estimating profit potential…','Finalizing recommendations…'];
+  let i=0;const iv=setInterval(()=>{document.getElementById('an-txt').textContent=msgs[Math.min(i++,msgs.length-1)];},600);
+  setTimeout(()=>{clearInterval(iv);an.style.display='none';document.getElementById('crop-res').style.display='block';},3200);
+}
+function resetCrop(){document.getElementById('crop-res').style.display='none';document.getElementById('crop-form').style.display='block';}
+function showDet(crop,em,pct,risk){
+  document.getElementById('det-t').textContent=em+' '+crop+' — Detailed Analysis';
+  document.getElementById('det-b').textContent=pct+'% Match';
+  const re=document.getElementById('det-r');
+  re.textContent=risk>50?'High':risk>30?'Medium':'Low';
+  re.style.color=risk>50?'var(--red)':risk>30?'var(--ora)':'var(--green)';
+  document.getElementById('crop-det').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ══════ YIELD CALC ══════ */
+const YD={Wheat:{y:4.8,p:2275,s:3000,f:4400,w:1600,l:5000},Mustard:{y:1.8,p:5450,s:2000,f:3600,w:1200,l:4000},Rice:{y:3.5,p:2183,s:3500,f:5000,w:3000,l:6000},Maize:{y:3.2,p:1870,s:4000,f:4800,w:2000,l:5000},Cotton:{y:1.5,p:6620,s:5000,f:6000,w:2500,l:7000},Soybean:{y:1.2,p:4600,s:3000,f:3000,w:1400,l:4500},Sugarcane:{y:35,p:350,s:8000,f:8000,w:5000,l:10000},Barley:{y:3.5,p:1635,s:2500,f:3500,w:1400,l:4000}};
+function calcY(){
+  const crop=document.getElementById('y-crop').value;
+  const sz=parseFloat(document.getElementById('y-sz').value)||5;
+  const d=YD[crop]||YD.Wheat;
+  const tot=sz*d.y,rev=tot*10*d.p;
+  const cost={s:sz*d.s,f:sz*d.f,w:sz*d.w,l:sz*d.l};
+  const tc=Object.values(cost).reduce((a,b)=>a+b,0),net=rev-tc;
+  const fm=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+  document.getElementById('y-tot').textContent=tot.toFixed(1)+' T';
+  document.getElementById('y-sub').textContent='For '+sz+' acres of '+crop;
+  document.getElementById('y-s').textContent='-'+fm(cost.s);
+  document.getElementById('y-f').textContent='-'+fm(cost.f);
+  document.getElementById('y-w').textContent='-'+fm(cost.w);
+  document.getElementById('y-l').textContent='-'+fm(cost.l);
+  document.getElementById('y-rv').textContent='+'+fm(rev);
+  const ne=document.getElementById('y-net');
+  ne.textContent=fm(net);ne.style.color=net>0?'var(--green)':'var(--red)';
+}
+
+/* ══════ AI CHAT ══════ */
+const AI=[
+  "Based on your Punjab farm with loamy soil, I recommend **Wheat (HD-3086)** this Rabi season.\n\n**Key actions:**\n• Apply Urea 120kg/ha in 3 splits\n• Irrigate at crown root initiation (21 DAS)\n• Monitor for Powdery Mildew after February\n• Expected yield: 4.8 T/acre",
+  "For wheat disease management at 68% humidity:\n\n🔴 **Immediate:** Spray Propiconazole 25 EC @ 0.1%\n🟡 **Weekly:** Scout for Yellow Rust on lower leaves\n✅ **Tip:** Avoid overhead irrigation — use drip/furrow to reduce humidity\n\nCheck Disease Analysis tab for full risk breakdown.",
+  "Rice water requirement by growth stage:\n\n💧 **Nursery:** 2-3cm standing water\n💧 **Transplanting–Tillering:** 5cm water\n💧 **Panicle Initiation:** Critical — ensure 5cm\n💧 **Grain Filling:** Alternate wet-dry\n💧 **Maturity:** Drain 15 days before harvest\n\nTotal seasonal need: **800–1200mm**.",
+  "**PM-KISAN Eligibility:**\n• Landholding farmer family\n• Annual income from non-farming &lt; ₹2 lakh\n• Valid Aadhaar + land records required\n• ₹6,000/year in 3 installments of ₹2,000\n\n**Apply:** Visit pmkisan.gov.in or nearest CSC center.\n\n✅ Based on your profile, you appear eligible.",
+  "**Current Wheat MSP (2024-25):** ₹2,275 per quintal\n\nThis is a 7% increase from last year's ₹2,125/q.\n\n**Best places to sell:**\n• APMC mandis in your district\n• PUNSUP (Punjab Grains Procurement)\n• e-NAM portal for open-market prices\n\n💡 With 5.5 acres at predicted 4.8T/ac → **₹6.03 lakh** at MSP.",
+];
+let ri=0;
+function sendC(){
+  const inp=document.getElementById('ci');
+  const t=inp.value.trim();if(!t)return;
+  addM('u',t);inp.value='';inp.style.height='auto';
+  const msgs=document.getElementById('chat-msgs');
+  const ty=document.createElement('div');ty.className='cmsg ai';ty.id='ty';
+  ty.innerHTML='<div class="mav mav-a">🌾</div><div class="mb2"><div class="tid"><div class="td2"></div><div class="td2"></div><div class="td2"></div></div></div>';
+  msgs.appendChild(ty);msgs.scrollTop=msgs.scrollHeight;
+  setTimeout(()=>{document.getElementById('ty')&&document.getElementById('ty').remove();addM('ai',AI[ri%AI.length]);ri++;},1500);
+}
+function sendP(t){document.getElementById('ci').value=t;sendC();}
+function addM(who,txt){
+  const msgs=document.getElementById('chat-msgs');
+  const div=document.createElement('div');div.className='cmsg '+(who==='ai'?'ai':'u');
+  const f=txt.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');
+  div.innerHTML=who==='ai'
+    ?'<div class="mav mav-a">🌾</div><div class="mb2">'+f+'</div>'
+    :'<div class="mav mav-u">'+U.init+'</div><div class="mb2">'+f+'</div>';
+  msgs.appendChild(div);msgs.scrollTop=msgs.scrollHeight;
+}
+
+/* ══════ INIT ══════ */
+window.addEventListener('DOMContentLoaded',()=>{
+  calcY();
+  const s=localStorage.getItem('sh-theme');
+  if(s==='dark'){['tb1','tb2'].forEach(id=>{const b=document.getElementById(id);if(b)b.textContent='☀️';});}
+});
+</script>
+</body>
+</html>
+<!-- ════════════ DASHBOARD ════════════ -->
+<div id="page-dashboard" class="page">
+  <aside class="sidebar" id="sidebar">
+    <div class="slogo">
+      <div class="logo" onclick="goto('landing')"><div class="logo-i"><svg viewBox="0 0 22 22" fill="none"><path d="M11 2C7 2 4 5 4 9c0 3 2 5.5 5 6.5V18h4v-2.5c3-1 5-3.5 5-6.5 0-4-3-7-7-7z" fill="#fff" opacity=".9"/><circle cx="11" cy="20" r="1.5" fill="#F9A825"/></svg></div><span class="logo-t">Smart<span>Harvest</span></span></div>
+    </div>
+    <nav class="snav">
+      <div class="nsec">Main</div>
+      <div class="ni act" onclick="swTab('home',this)"><span class="nic">🏠</span>Home</div>
+      <div class="ni" onclick="swTab('crop',this)"><span class="nic">🌱</span>Crop Recommendation</div>
+      <div class="ni" onclick="swTab('yield',this)"><span class="nic">📊</span>Yield Prediction</div>
+      <div class="ni" onclick="swTab('climate',this)"><span class="nic">🌦️</span>Climate Dashboard</div>
+      <div class="nsec">Intelligence</div>
+      <div class="ni" onclick="swTab('disease',this)"><span class="nic">🔬</span>Disease Analysis<span class="nbadge">2</span></div>
+      <div class="ni" onclick="swTab('irrigation',this)"><span class="nic">💧</span>Irrigation Planner</div>
+      <div class="ni" onclick="swTab('sustainability',this)"><span class="nic">♻️</span>Sustainability</div>
+      <div class="nsec">More</div>
+      <div class="ni" onclick="swTab('ai',this)"><span class="nic">🤖</span>AI Assistant</div>
+      <div class="ni" onclick="swTab('marketplace',this)"><span class="nic">🏪</span>Marketplace</div>
+      <div class="ni" onclick="swTab('schemes',this)"><span class="nic">📋</span>Govt Schemes</div>
+      <div class="ni" onclick="swTab('profile',this)"><span class="nic">👤</span>Profile</div>
+    </nav>
+    <div class="sfooter">
+      <div class="uchip" onclick="swTab('profile',null)">
+        <div class="uav" id="d-av">RK</div>
+        <div><div class="unm" id="d-nm">Rajesh Kumar</div><div class="url">Wheat Farmer · Punjab</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="mc2">
+    <div class="topb">
+      <div class="tbl"><span class="pt" id="ptitle">Dashboard</span></div>
+      <div class="tbr">
+        <button class="tt" onclick="toggleTheme()" id="tb2">🌙</button>
+        <button class="ibtn" onclick="togNotif()" style="position:relative">🔔<div class="ndot" id="ndot"></div></button>
+        <button class="btn bg" style="padding:6px 13px;font-size:.8rem" onclick="goto('landing')">← Exit</button>
+      </div>
+    </div>
+
+    <!-- NOTIFICATION PANEL -->
+    <div class="npnl" id="npnl">
+      <div class="nh"><span style="font-weight:700;font-size:.88rem;color:var(--tx)">Notifications</span><span style="font-size:.76rem;color:var(--green);cursor:pointer" onclick="clrNotifs()">Mark all read</span></div>
+      <div class="ni2"><div class="nic2" style="background:#FFEBEE">🌧️</div><div style="flex:1"><div class="nt">Heavy Rainfall Alert</div><div class="nb">180mm expected in Punjab next 48hrs. Prepare drainage.</div><div class="ntm">2 hours ago</div></div><div class="ud"></div></div>
+      <div class="ni2"><div class="nic2" style="background:#FFEBEE">⚠️</div><div style="flex:1"><div class="nt">Disease Risk: Powdery Mildew</div><div class="nb">72% risk for wheat. Check Disease Analysis tab.</div><div class="ntm">5 hours ago</div></div><div class="ud"></div></div>
+      <div class="ni2"><div class="nic2" style="background:var(--bg2)">✅</div><div style="flex:1"><div class="nt">Crop Analysis Complete</div><div class="nb">Wheat recommended with 92% suitability.</div><div class="ntm">Yesterday</div></div></div>
+      <div class="ni2"><div class="nic2" style="background:#E1F5FE">📋</div><div style="flex:1"><div class="nt">New Scheme Available</div><div class="nb">PM Fasal Bima Yojana open for Kharif 2025.</div><div class="ntm">2 days ago</div></div></div>
+    </div>
+
+    <div class="pc">
+
+      <!-- HOME TAB -->
+      <div id="tab-home" class="tab at">
+        <div class="cr">
+          <div class="dc"><div class="dch"><div class="dci" style="background:var(--bg2)">🌾</div><span class="dct tu">↑ 92%</span></div><div class="dcv">Wheat</div><div class="dcl">Recommended Crop</div></div>
+          <div class="dc"><div class="dch"><div class="dci" style="background:#FFF8E1">📈</div><span class="dct tu">↑ 18%</span></div><div class="dcv num">4.8 T</div><div class="dcl">Expected Yield / Acre</div></div>
+          <div class="dc"><div class="dch"><div class="dci" style="background:var(--bg2)">💰</div><span class="dct tu">↑ 24%</span></div><div class="dcv num">₹1.2L</div><div class="dcl">Profit Estimate / Acre</div></div>
+          <div class="dc"><div class="dch"><div class="dci" style="background:#E0F2F1">♻️</div><span class="dct tu">↑ 5pts</span></div><div class="dcv num">78/100</div><div class="dcl">Sustainability Score</div></div>
+        </div>
+        <div class="two-c">
+          <div class="pnl">
+            <div class="ph"><div><div class="pt2">Yield Forecast — This Season</div><div class="psub">Predicted vs Historical Average</div></div><span class="bdg bg2">On Track</span></div>
+            <div class="ca">
+              <svg viewBox="0 0 500 180" style="width:100%;height:100%">
+                <defs><linearGradient id="cg1" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#2E7D32" stop-opacity=".25"/><stop offset="100%" stop-color="#2E7D32" stop-opacity="0"/></linearGradient></defs>
+                <line x1="0" y1="40" x2="500" y2="40" stroke="var(--bd2)" stroke-width="1"/>
+                <line x1="0" y1="90" x2="500" y2="90" stroke="var(--bd2)" stroke-width="1"/>
+                <line x1="0" y1="140" x2="500" y2="140" stroke="var(--bd2)" stroke-width="1"/>
+                <text x="10" y="36" fill="var(--tx3)" font-size="10">6T</text><text x="10" y="86" fill="var(--tx3)" font-size="10">4T</text><text x="10" y="136" fill="var(--tx3)" font-size="10">2T</text>
+                <path d="M60,130 L130,120 L200,105 L270,100 L350,90 L430,80 L490,85" fill="none" stroke="var(--gold)" stroke-width="2" stroke-dasharray="5,3" opacity=".7"/>
+                <path d="M60,115 C110,100 160,82 220,86 S310,68 370,60 S450,48 490,52 V165 H60Z" fill="url(#cg1)"/>
+                <path d="M60,115 C110,100 160,82 220,86 S310,68 370,60 S450,48 490,52" fill="none" stroke="var(--green)" stroke-width="2.5"/>
+                <circle cx="220" cy="86" r="4" fill="var(--green)"/><circle cx="370" cy="60" r="4" fill="var(--green)"/><circle cx="490" cy="52" r="5" fill="var(--sur)" stroke="var(--green)" stroke-width="2"/>
+                <text x="55" y="173" fill="var(--tx3)" font-size="10">Mar</text><text x="120" y="173" fill="var(--tx3)" font-size="10">Apr</text><text x="185" y="173" fill="var(--tx3)" font-size="10">May</text><text x="250" y="173" fill="var(--tx3)" font-size="10">Jun</text><text x="320" y="173" fill="var(--tx3)" font-size="10">Jul</text><text x="390" y="173" fill="var(--tx3)" font-size="10">Aug</text><text x="460" y="173" fill="var(--tx3)" font-size="10">Sep</text>
+                <rect x="340" y="10" width="12" height="3" fill="var(--green)" rx="2"/><text x="356" y="17" fill="var(--tx3)" font-size="10">Predicted</text>
+                <line x1="418" y1="12" x2="430" y2="12" stroke="var(--gold)" stroke-width="2" stroke-dasharray="3,2"/><text x="434" y="17" fill="var(--tx3)" font-size="10">Historical</text>
+              </svg>
+            </div>
+          </div>
+          <div class="pnl">
+            <div class="ph"><div class="pt2">Active Alerts</div><span class="bdg br">3 Active</span></div>
+            <div class="al ald"><div class="al-ic">🌧️</div><div><div class="al-t">Heavy Rainfall Warning</div><div class="al-b">180mm expected next 48hrs. Prepare drainage channels.</div></div></div>
+            <div class="al alw"><div class="al-ic">🦠</div><div><div class="al-t">Disease Risk: Powdery Mildew</div><div class="al-b">72% probability. <span style="color:var(--green);cursor:pointer;font-weight:600" onclick="swTab('disease',null)">View →</span></div></div></div>
+            <div class="al als"><div class="al-ic">🌡️</div><div><div class="al-t">Optimal Temperature</div><div class="al-b">28°C — ideal for wheat growth this week.</div></div></div>
+          </div>
+        </div>
+        <div class="three-c">
+          <div class="pnl">
+            <div class="ph"><div class="pt2">Soil Health</div></div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div><div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:5px;color:var(--tx)"><span>Nitrogen (N)</span><span class="num" style="font-weight:700;color:var(--green)">78 kg/ha</span></div><div class="pb"><div class="pf" style="width:78%;background:var(--green)"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:5px;color:var(--tx)"><span>Phosphorus (P)</span><span class="num" style="font-weight:700;color:var(--gold)">45 kg/ha</span></div><div class="pb"><div class="pf" style="width:45%;background:var(--gold)"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:5px;color:var(--tx)"><span>Potassium (K)</span><span class="num" style="font-weight:700;color:var(--blue)">62 kg/ha</span></div><div class="pb"><div class="pf" style="width:62%;background:var(--blue)"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:5px;color:var(--tx)"><span>pH Level</span><span class="num" style="font-weight:700;color:var(--tx2)">6.8</span></div><div class="pb"><div class="pf" style="width:68%;background:var(--tx2)"></div></div></div>
+            </div>
+            <div style="margin-top:14px;padding:11px;background:var(--bg2);border-radius:10px;font-size:.78rem;color:var(--green);border:1px solid var(--bd)">Soil Type: Loamy · Good fertility · Suitable for wheat, mustard</div>
+          </div>
+          <div class="pnl">
+            <div class="ph"><div class="pt2">Today's Weather</div><span class="bdg bb">Punjab</span></div>
+            <div style="text-align:center;padding:8px 0"><div style="font-size:3rem;margin-bottom:5px">⛅</div><div class="num" style="font-size:2rem;font-weight:700;color:var(--tx)">28°C</div><div style="color:var(--tx3);font-size:.83rem;margin-top:3px">Partly Cloudy</div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px">
+              <div style="background:var(--sur2);border-radius:10px;padding:11px;text-align:center;border:1px solid var(--bd)"><div style="font-size:.7rem;color:var(--tx3)">Humidity</div><div class="num" style="font-weight:700;font-size:1.05rem;color:var(--blue)">68%</div></div>
+              <div style="background:var(--sur2);border-radius:10px;padding:11px;text-align:center;border:1px solid var(--bd)"><div style="font-size:.7rem;color:var(--tx3)">Rainfall</div><div class="num" style="font-weight:700;font-size:1.05rem;color:var(--blue)">12mm</div></div>
+              <div style="background:var(--sur2);border-radius:10px;padding:11px;text-align:center;border:1px solid var(--bd)"><div style="font-size:.7rem;color:var(--tx3)">Wind</div><div class="num" style="font-weight:700;font-size:1.05rem;color:var(--tx)">14 km/h</div></div>
+              <div style="background:var(--sur2);border-radius:10px;padding:11px;text-align:center;border:1px solid var(--bd)"><div style="font-size:.7rem;color:var(--tx3)">UV Index</div><div class="num" style="font-weight:700;font-size:1.05rem;color:var(--ora)">High</div></div>
+            </div>
+          </div>
+          <div class="pnl">
+            <div class="ph"><div class="pt2">My Crops</div><button class="btn bo" style="padding:5px 11px;font-size:.76rem" onclick="swTab('crop',null)">+ Add</button></div>
+            <table><thead><tr><th>Crop</th><th>Season</th><th>Status</th></tr></thead><tbody>
+              <tr><td><strong>🌾 Wheat</strong></td><td style="color:var(--tx2)">Rabi 2025</td><td><span class="bdg bg2">Growing</span></td></tr>
+              <tr><td><strong>🌻 Mustard</strong></td><td style="color:var(--tx2)">Rabi 2025</td><td><span class="bdg bgo">Flowering</span></td></tr>
+              <tr><td><strong>🌽 Maize</strong></td><td style="color:var(--tx2)">Kharif 2024</td><td><span class="bdg bgr">Harvested</span></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CROP TAB -->
+      <div id="tab-crop" class="tab">
+        <div class="pnl" id="crop-form">
+          <h3 style="margin-bottom:5px;color:var(--tx)">🌱 Crop Recommendation Engine</h3>
+          <p style="color:var(--tx2);font-size:.855rem;margin-bottom:22px">Enter your farm's soil and climate data to get AI-powered crop recommendations.</p>
+          <div class="fg"><label class="fl">Soil Type</label>
+            <div class="soils">
+              <div class="sopt sel" onclick="selSoil(this)"><span>🟤</span>Loamy</div><div class="sopt" onclick="selSoil(this)"><span>🟡</span>Sandy</div>
+              <div class="sopt" onclick="selSoil(this)"><span>🔴</span>Clay</div><div class="sopt" onclick="selSoil(this)"><span>⚫</span>Silty</div>
+              <div class="sopt" onclick="selSoil(this)"><span>🖤</span>Black</div><div class="sopt" onclick="selSoil(this)"><span>🔵</span>Red</div>
+              <div class="sopt" onclick="selSoil(this)"><span>💙</span>Alluvial</div><div class="sopt" onclick="selSoil(this)"><span>🟠</span>Sandy Loam</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:14px">
+            <div class="fg"><div class="rh"><label class="fl" style="margin:0">Nitrogen (N)</label><span class="rv" id="nv">78</span></div><input class="ri" type="range" min="0" max="200" value="78" oninput="document.getElementById('nv').textContent=this.value"></div>
+            <div class="fg"><div class="rh"><label class="fl" style="margin:0">Phosphorus (P)</label><span class="rv" id="pv">45</span></div><input class="ri" type="range" min="0" max="200" value="45" oninput="document.getElementById('pv').textContent=this.value"></div>
+            <div class="fg"><div class="rh"><label class="fl" style="margin:0">Potassium (K)</label><span class="rv" id="kv">62</span></div><input class="ri" type="range" min="0" max="200" value="62" oninput="document.getElementById('kv').textContent=this.value"></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:6px">
+            <div class="fg"><div class="rh"><label class="fl" style="margin:0">Temperature (°C)</label><span class="rv" id="tv">28</span></div><input class="ri" type="range" min="0" max="50" value="28" oninput="document.getElementById('tv').textContent=this.value"></div>
+            <div class="fg"><div class="rh"><label class="fl" style="margin:0">Humidity (%)</label><span class="rv" id="hv" style="color:var(--blue)">68</span></div><input class="ri" type="range" min="0" max="100" value="68" oninput="document.getElementById('hv').textContent=this.value"></div>
+            <div class="fg"><div class="rh"><label class="fl" style="margin:0">Rainfall (mm)</label><span class="rv" id="rv2" style="color:var(--blue)">120</span></div><input class="ri" type="range" min="0" max="400" value="120" oninput="document.getElementById('rv2').textContent=this.value"></div>
+          </div>
+          <button class="btn bp" style="margin-top:12px;font-size:.95rem;padding:12px 24px" onclick="runCrop()">🔍 Generate Crop Recommendations</button>
+        </div>
+        <div class="anst pnl" id="crop-an"><div class="lsp"></div><p id="an-txt">Running AI analysis…</p></div>
+        <div id="crop-res" style="display:none">
+          <div class="pnl" style="margin-bottom:20px">
+            <div class="ph"><div><div class="pt2">AI Recommendation Results</div><div class="psub">Loamy · N:78 P:45 K:62 · 28°C · 68% RH · 120mm Rain</div></div><button class="btn bo" style="padding:5px 12px;font-size:.78rem" onclick="resetCrop()">← Modify</button></div>
+            <div class="rg">
+              <div class="crc top" onclick="showDet('Wheat','🌾',92,1.2,58)"><div class="tb">🏆 Best</div><span class="cem">🌾</span><div class="cn">Wheat</div><div style="font-size:.76rem;color:var(--tx2);margin-bottom:5px">Suitability</div><div class="sn">92%</div><div class="pb" style="margin-top:7px"><div class="pf" style="width:92%;background:var(--green)"></div></div><div style="font-size:.74rem;color:var(--tx2);margin-top:7px">₹1.2L/ac</div></div>
+              <div class="crc" onclick="showDet('Mustard','🌼',87,0.95,45)"><span class="cem">🌼</span><div class="cn">Mustard</div><div style="font-size:.76rem;color:var(--tx2);margin-bottom:5px">Suitability</div><div class="sn">87%</div><div class="pb" style="margin-top:7px"><div class="pf" style="width:87%;background:var(--green)"></div></div><div style="font-size:.74rem;color:var(--tx2);margin-top:7px">₹95K/ac</div></div>
+              <div class="crc" onclick="showDet('Barley','🌿',79,0.68,22)"><span class="cem">🌿</span><div class="cn">Barley</div><div style="font-size:.76rem;color:var(--tx2);margin-bottom:5px">Suitability</div><div class="sn">79%</div><div class="pb" style="margin-top:7px"><div class="pf" style="width:79%;background:var(--gl)"></div></div><div style="font-size:.74rem;color:var(--tx2);margin-top:7px">₹68K/ac</div></div>
+              <div class="crc" onclick="showDet('Chickpea','🫘',74,0.82,30)"><span class="cem">🫘</span><div class="cn">Chickpea</div><div style="font-size:.76rem;color:var(--tx2);margin-bottom:5px">Suitability</div><div class="sn">74%</div><div class="pb" style="margin-top:7px"><div class="pf" style="width:74%;background:var(--gold)"></div></div><div style="font-size:.74rem;color:var(--tx2);margin-top:7px">₹82K/ac</div></div>
+              <div class="crc" onclick="showDet('Potato','🥔',68,1.1,18)"><span class="cem">🥔</span><div class="cn">Potato</div><div style="font-size:.76rem;color:var(--tx2);margin-bottom:5px">Suitability</div><div class="sn">68%</div><div class="pb" style="margin-top:7px"><div class="pf" style="width:68%;background:var(--gold)"></div></div><div style="font-size:.74rem;color:var(--tx2);margin-top:7px">₹1.1L/ac</div></div>
+            </div>
+          </div>
+          <div class="pnl" id="det-pnl">
+            <div class="ph"><div class="pt2" id="det-title">🌾 Wheat — Detailed Analysis</div><span class="bdg bg2" id="det-badge">92% Match</span></div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px">
+              <div style="background:var(--sur2);border-radius:12px;padding:13px;text-align:center;border:1px solid var(--bd)"><div style="font-size:.7rem;color:var(--tx3)">Yield/Acre</div><div class="num" style="font-size:1.15rem;font-weight:700;color:var(--green)" id="det-yield">4.8 T</div></div>
+              <div style="background:var(--sur2);border-radius:12px;padding:13px;text-align:center;border:1px solid var(--bd)"><div style="font-size:.7rem;color:var(--tx3)">Profit Est.</div><div class="num" style="font-size:1.15rem;font-weight:700;color:var(--gold)" id="det-profit">₹1.2L/ac</div></div>
+              <div style="background:var(--sur2);border-radius:12px;padding:13px;text-align:center;border:1px solid var(--bd)"><div style="font-size:.7rem;color:var(--tx3)">Water Need</div><div class="num" style="font-size:1.15rem;font-weight:700;color:var(--blue)">450 mm</div></div>
+              <div style="background:var(--sur2);border-radius:12px;padding:13px;text-align:center;border:1px solid var(--bd)"><div style="font-size:.7rem;color:var(--tx3)">Disease Risk</div><div class="num" style="font-size:1.15rem;font-weight:700;color:var(--ora)" id="det-risk">Medium</div></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+              <div><div style="font-weight:600;font-size:.855rem;margin-bottom:9px;color:var(--tx)">Recommended Fertilizers</div>
+                <div class="al ali"><div class="al-ic">🌿</div><div><div class="al-t">Urea: 120 kg/ha</div><div class="al-b">Apply in 3 splits: sowing, tillering, jointing</div></div></div>
+                <div class="al ali"><div class="al-ic">⚗️</div><div><div class="al-t">DAP: 60 kg/ha</div><div class="al-b">Apply at sowing for phosphorus boost</div></div></div>
+              </div>
+              <div><div style="font-weight:600;font-size:.855rem;margin-bottom:9px;color:var(--tx)">Disease Risks</div>
+                <div class="rc rc-m"><div class="ri2">🍂</div><div><div class="rn">Powdery Mildew</div><div class="rcr">Watch Feb–Mar</div></div><div class="rp">58%</div></div>
+                <div class="rc rc-l"><div class="ri2">🦠</div><div><div class="rn">Yellow Rust</div><div class="rcr">Low risk</div></div><div class="rp">22%</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- YIELD TAB -->
+      <div id="tab-yield" class="tab">
+        <div class="pnl" style="margin-bottom:18px">
+          <div class="ph"><div class="pt2">📊 Yield Prediction &amp; Profit Estimator</div></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
+            <div>
+              <div class="fg"><label class="fl">Crop</label><select class="fi2" id="y-crop" onchange="calcY()"><option>Wheat</option><option>Mustard</option><option>Rice</option><option>Maize</option><option>Cotton</option><option>Soybean</option><option>Sugarcane</option><option>Barley</option></select></div>
+              <div class="fg"><label class="fl">Farm Size (Acres)</label><input class="fi2" type="number" value="5" id="y-sz" oninput="calcY()" min="0.5" step="0.5"></div>
+              <div class="fg"><label class="fl">Region</label><select class="fi2"><option>Punjab</option><option>Haryana</option><option>Rajasthan</option><option>UP</option><option>MP</option></select></div>
+              <div class="fg"><label class="fl">Season</label><select class="fi2"><option>Rabi (Oct–Mar)</option><option>Kharif (Jun–Oct)</option><option>Zaid (Mar–Jun)</option></select></div>
+              <button class="btn bp" onclick="calcY()">Calculate</button>
+            </div>
+            <div class="pnl" style="background:var(--sur2);border:none">
+              <div style="text-align:center;margin-bottom:16px"><div style="font-size:.78rem;color:var(--tx3);margin-bottom:5px">Predicted Yield</div><div class="num" id="y-tot" style="font-size:2.2rem;font-weight:700;color:var(--green)">24.0 T</div><div style="font-size:.76rem;color:var(--tx3)" id="y-sub">For 5 acres of Wheat</div></div>
+              <div class="sep"></div>
+              <div class="pr"><span>Seed Cost</span><span class="pn" id="y-seed">-₹15,000</span></div>
+              <div class="pr"><span>Fertilizer</span><span class="pn" id="y-fert">-₹22,000</span></div>
+              <div class="pr"><span>Irrigation</span><span class="pn" id="y-water">-₹8,000</span></div>
+              <div class="pr"><span>Labour</span><span class="pn" id="y-lab">-₹25,000</span></div>
+              <div class="pr"><span>Market Revenue</span><span class="pp" id="y-rev">+₹5,28,000</span></div>
+              <div class="pr prt"><span>Net Profit</span><span class="pp" id="y-net">₹4,58,000</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="two-c">
+          <div class="pnl">
+            <div class="ph"><div class="pt2">Historical Yield (Wheat)</div></div>
+            <div class="ca">
+              <svg viewBox="0 0 500 155" style="width:100%;height:100%">
+                <rect x="30" y="62" width="50" height="83" rx="5" fill="var(--bg2)"/><rect x="110" y="42" width="50" height="103" rx="5" fill="var(--bg2)"/><rect x="190" y="72" width="50" height="73" rx="5" fill="var(--bg2)"/><rect x="270" y="28" width="50" height="117" rx="5" fill="var(--bg2)"/><rect x="350" y="18" width="50" height="127" rx="5" fill="var(--green)"/>
+                <text x="55" y="55" fill="var(--tx3)" font-size="10" text-anchor="middle">3.2T</text><text x="135" y="35" fill="var(--tx3)" font-size="10" text-anchor="middle">3.8T</text><text x="215" y="65" fill="var(--tx3)" font-size="10" text-anchor="middle">3.5T</text><text x="295" y="21" fill="var(--tx3)" font-size="10" text-anchor="middle">4.2T</text><text x="375" y="11" fill="var(--green)" font-size="10" text-anchor="middle" font-weight="700">4.8T ★</text>
+                <text x="55" y="155" fill="var(--tx3)" font-size="10" text-anchor="middle">2021</text><text x="135" y="155" fill="var(--tx3)" font-size="10" text-anchor="middle">2022</text><text x="215" y="155" fill="var(--tx3)" font-size="10" text-anchor="middle">2023</text><text x="295" y="155" fill="var(--tx3)" font-size="10" text-anchor="middle">2024</text><text x="375" y="155" fill="var(--green)" font-size="10" text-anchor="middle" font-weight="700">2025</text>
+              </svg>
+            </div>
+          </div>
+          <div class="pnl">
+            <div class="ph"><div class="pt2">Crop Rotation Planner</div></div>
+            <div style="display:flex;flex-direction:column;gap:9px">
+              <div style="display:flex;align-items:center;gap:11px;padding:11px;background:var(--bg2);border-radius:10px;border:1px solid var(--bd)"><div style="font-size:1.3rem">🌾</div><div><div style="font-weight:600;font-size:.855rem;color:var(--tx)">Current: Wheat (Rabi 2025)</div><div style="font-size:.76rem;color:var(--tx2)">Oct planting · Mar harvest</div></div><span class="bdg bg2" style="margin-left:auto">Active</span></div>
+              <div style="display:flex;align-items:center;gap:11px;padding:11px;background:var(--sur2);border-radius:10px;border:1px solid var(--bd)"><div style="font-size:1.3rem">🌿</div><div><div style="font-weight:600;font-size:.855rem;color:var(--tx)">Next: Moong Dal (Zaid)</div><div style="font-size:.76rem;color:var(--tx2)">Nitrogen replenishment</div></div><span class="bdg bb" style="margin-left:auto">Recommended</span></div>
+              <div style="display:flex;align-items:center;gap:11px;padding:11px;background:var(--sur2);border-radius:10px;border:1px solid var(--bd)"><div style="font-size:1.3rem">🌾</div><div><div style="font-weight:600;font-size:.855rem;color:var(--tx)">Kharif 2025: Rice or Maize</div><div style="font-size:.76rem;color:var(--tx2)">Monitor monsoon first</div></div><span class="bdg bgr" style="margin-left:auto">Planned</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLIMATE TAB -->
+      <div id="tab-climate" class="tab">
+        <div class="whero">
+          <div class="wm"><div><div style="opacity:.75;font-size:.83rem;margin-bottom:3px">📍 Ludhiana, Punjab · Updated 15 min ago</div><div style="display:flex;align-items:flex-start;gap:11px"><div style="font-size:3.5rem">⛅</div><div><div class="wt">28°C</div><div style="opacity:.85;font-size:1rem">Partly Cloudy</div></div></div></div>
+          <div><div class="al alw" style="background:rgba(255,152,0,.15);border-color:rgba(255,152,0,.3)"><div class="al-ic">⚠️</div><div><div class="al-t" style="color:#fff">Drought Risk: Moderate</div><div class="al-b" style="color:rgba(255,255,255,.75)">Rainfall 23% below seasonal average</div></div></div></div></div>
+          <div class="wmeta"><div class="wmi"><div class="wmv">68%</div><div class="wml">Humidity</div></div><div class="wmi"><div class="wmv">14 km/h</div><div class="wml">Wind</div></div><div class="wmi"><div class="wmv">12 mm</div><div class="wml">Rainfall</div></div><div class="wmi"><div class="wmv">32°C</div><div class="wml">Max Today</div></div></div>
+        </div>
+        <div class="pnl" style="margin-bottom:18px"><div class="ph"><div class="pt2">7-Day Forecast</div></div>
+          <div class="frow">
+            <div class="fcard"><div class="fd">MON</div><div class="fic">⛅</div><div class="fhi">28°</div><div class="flo">18°</div></div>
+            <div class="fcard"><div class="fd">TUE</div><div class="fic">🌧️</div><div class="fhi">24°</div><div class="flo">16°</div></div>
+            <div class="fcard"><div class="fd">WED</div><div class="fic">🌧️</div><div class="fhi">22°</div><div class="flo">15°</div></div>
+            <div class="fcard" style="border-color:var(--blue)"><div class="fd" style="color:var(--blue)">THU</div><div class="fic">⛈️</div><div class="fhi">21°</div><div class="flo">14°</div></div>
+            <div class="fcard"><div class="fd">FRI</div><div class="fic">🌦️</div><div class="fhi">25°</div><div class="flo">17°</div></div>
+            <div class="fcard"><div class="fd">SAT</div><div class="fic">🌤️</div><div class="fhi">29°</div><div class="flo">19°</div></div>
+            <div class="fcard"><div class="fd">SUN</div><div class="fic">☀️</div><div class="fhi">32°</div><div class="flo">21°</div></div>
+          </div>
+        </div>
+        <div class="two-c">
+          <div class="pnl"><div class="ph"><div class="pt2">Rainfall Trend (6 Months)</div></div>
+            <div class="ca"><svg viewBox="0 0 500 180" style="width:100%;height:100%"><defs><linearGradient id="rg1" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#0288D1" stop-opacity=".3"/><stop offset="100%" stop-color="#0288D1" stop-opacity="0"/></linearGradient></defs><line x1="0" y1="40" x2="500" y2="40" stroke="var(--bd2)" stroke-width="1"/><line x1="0" y1="90" x2="500" y2="90" stroke="var(--bd2)" stroke-width="1"/><line x1="0" y1="140" x2="500" y2="140" stroke="var(--bd2)" stroke-width="1"/><path d="M40,130 C80,110 110,50 160,60 S220,90 280,70 S360,30 430,40 V155 H40Z" fill="url(#rg1)"/><path d="M40,130 C80,110 110,50 160,60 S220,90 280,70 S360,30 430,40" fill="none" stroke="#0288D1" stroke-width="2.5"/><text x="35" y="170" fill="var(--tx3)" font-size="10" text-anchor="middle">Aug</text><text x="115" y="170" fill="var(--tx3)" font-size="10" text-anchor="middle">Sep</text><text x="195" y="170" fill="var(--tx3)" font-size="10" text-anchor="middle">Oct</text><text x="275" y="170" fill="var(--tx3)" font-size="10" text-anchor="middle">Nov</text><text x="355" y="170" fill="var(--tx3)" font-size="10" text-anchor="middle">Dec</text><text x="430" y="170" fill="var(--tx3)" font-size="10" text-anchor="middle">Jan</text></svg></div>
+          </div>
+          <div class="pnl"><div class="ph"><div class="pt2">Climate Risk Summary</div></div>
+            <div style="display:flex;flex-direction:column;gap:11px">
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:.8rem;color:var(--tx)"><span>🔥 Heatwave Risk</span><span class="bdg bgo">Moderate</span></div><div class="pb"><div class="pf" style="width:55%;background:var(--ora)"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:.8rem;color:var(--tx)"><span>🌵 Drought Risk</span><span class="bdg br">High</span></div><div class="pb"><div class="pf" style="width:72%;background:var(--red)"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:.8rem;color:var(--tx)"><span>❄️ Frost Risk</span><span class="bdg bg2">Low</span></div><div class="pb"><div class="pf" style="width:18%;background:var(--blue)"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:.8rem;color:var(--tx)"><span>🌊 Flood Risk</span><span class="bdg bgo">Moderate</span></div><div class="pb"><div class="pf" style="width:40%;background:var(--gold)"></div></div></div>
+            </div>
+            <div class="al ali" style="margin-top:14px"><div class="al-ic">💡</div><div><div class="al-t">AI Tip</div><div class="al-b">Consider drought-tolerant wheat (HD-2781) given current moisture deficit.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DISEASE TAB -->
+      <div id="tab-disease" class="tab">
+        <div class="two-c">
+          <div>
+            <div class="pnl" style="margin-bottom:18px">
+              <div class="ph"><div class="pt2">🔬 Disease Risk Assessment</div></div>
+              <div class="fg"><label class="fl">Select Crop</label><select class="fi2"><option>Wheat</option><option>Rice</option><option>Cotton</option><option>Maize</option><option>Mustard</option></select></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div class="fg"><div class="rh"><label class="fl" style="margin:0">Humidity (%)</label><span class="rv" style="color:var(--blue)" id="dh">68</span></div><input class="ri" type="range" min="0" max="100" value="68" oninput="document.getElementById('dh').textContent=this.value"></div>
+                <div class="fg"><div class="rh"><label class="fl" style="margin:0">Temperature (°C)</label><span class="rv" id="dt">28</span></div><input class="ri" type="range" min="0" max="50" value="28" oninput="document.getElementById('dt').textContent=this.value"></div>
+              </div>
+              <button class="btn bp" onclick="return false">Run Disease Prediction</button>
+            </div>
+            <div class="pnl">
+              <div class="ph"><div class="pt2">Detected Disease Risks</div><span class="bdg br">2 High</span></div>
+              <div class="rc rc-h"><div class="ri2">🍂</div><div><div class="rn">Powdery Mildew</div><div class="rcr">Wheat · High Humidity</div></div><div class="rp">72%</div></div>
+              <div class="rc rc-m"><div class="ri2">🟡</div><div><div class="rn">Yellow Rust</div><div class="rcr">Wheat · Moderate Risk</div></div><div class="rp">45%</div></div>
+              <div class="rc rc-l"><div class="ri2">🦠</div><div><div class="rn">Loose Smut</div><div class="rcr">Wheat · Low Risk</div></div><div class="rp">18%</div></div>
+            </div>
+          </div>
+          <div class="pnl">
+            <div class="ph"><div class="pt2">Prevention &amp; Treatment Plan</div></div>
+            <div style="margin-bottom:16px"><div style="font-weight:700;font-size:.855rem;color:var(--red);margin-bottom:9px">🔴 Powdery Mildew — Immediate Action</div>
+              <div class="al ald"><div class="al-ic">⚡</div><div><div class="al-t">Spray Fungicide Now</div><div class="al-b">Apply Propiconazole 25 EC @ 0.1% at 7-10 day intervals.</div></div></div>
+              <div class="al alw"><div class="al-ic">🌬️</div><div><div class="al-t">Improve Air Circulation</div><div class="al-b">Thin dense canopy. Avoid overhead irrigation.</div></div></div>
+              <div class="al ali"><div class="al-ic">🔍</div><div><div class="al-t">Monitor Weekly</div><div class="al-b">Check lower leaf surfaces every 7 days.</div></div></div>
+            </div>
+            <div class="sep"></div>
+            <div><div style="font-weight:700;font-size:.855rem;color:var(--ora);margin-bottom:9px">🟡 Yellow Rust — Preventive Action</div>
+              <div class="al alw"><div class="al-ic">💊</div><div><div class="al-t">Apply Mancozeb</div><div class="al-b">Spray Mancozeb 75 WP @ 2 kg/ha preventively.</div></div></div>
+              <div class="al als"><div class="al-ic">🌡️</div><div><div class="al-t">Temperature Watch</div><div class="al-b">Risk reduces when temperature exceeds 25°C.</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- IRRIGATION TAB -->
+      <div id="tab-irrigation" class="tab">
+        <div class="three-c">
+          <div class="pnl">
+            <div class="ph"><div class="pt2">💧 Water Requirement</div></div>
+            <div style="text-align:center;margin-bottom:16px">
+              <svg viewBox="0 0 120 120" width="120" height="120" style="margin:0 auto;display:block">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="var(--bd2)" stroke-width="10"/>
+                <circle cx="60" cy="60" r="50" fill="none" stroke="var(--blue)" stroke-width="10" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="94" style="transform-origin:60px 60px;transform:rotate(-90deg)"/>
+                <text x="60" y="58" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="18" fill="var(--blue)">70%</text>
+                <text x="60" y="72" text-anchor="middle" font-size="9" fill="var(--tx3)">of need met</text>
+              </svg>
+              <div class="num" style="font-size:1.45rem;font-weight:700;color:var(--blue);margin-top:10px">450 mm</div>
+              <div style="font-size:.76rem;color:var(--tx3)">Total season requirement</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px;font-size:.8rem">
+              <div style="display:flex;justify-content:space-between;color:var(--tx)"><span>Given So Far</span><span class="num" style="color:var(--blue);font-weight:700">315 mm</span></div>
+              <div style="display:flex;justify-content:space-between;color:var(--tx)"><span>Remaining</span><span class="num" style="color:var(--ora);font-weight:700">135 mm</span></div>
+              <div style="display:flex;justify-content:space-between;color:var(--tx)"><span>Drought Risk</span><span class="bdg bgo">Moderate</span></div>
+            </div>
+          </div>
+          <div class="pnl" style="grid-column:span 2">
+            <div class="ph"><div class="pt2">Irrigation Schedule — Wheat (Next 2 Weeks)</div><span class="bdg bb">Drip Recommended</span></div>
+            <div class="srow"><div class="sday">Mon 3</div><div class="sbw"><div class="sb" style="width:60%"></div></div><div class="sa">30 mm</div></div>
+            <div class="srow"><div class="sday">Wed 5</div><div class="sbw"><div class="sb" style="width:40%"></div></div><div class="sa">20 mm</div></div>
+            <div class="srow"><div class="sday">Fri 7</div><div class="sbw"><div class="sb" style="width:30%"></div></div><div class="sa">15 mm</div></div>
+            <div class="srow"><div class="sday">Mon 10</div><div class="sbw"><div class="sb" style="width:70%"></div></div><div class="sa">35 mm</div></div>
+            <div class="srow"><div class="sday">Thu 13</div><div class="sbw"><div class="sb" style="width:50%"></div></div><div class="sa">25 mm</div></div>
+            <div class="srow"><div class="sday">Sat 15</div><div class="sbw"><div class="sb" style="width:20%"></div></div><div class="sa">10 mm</div></div>
+            <div class="al ali" style="margin-top:14px"><div class="al-ic">🤖</div><div><div class="al-t">AI Recommendation</div><div class="al-b">Increase irrigation by 20% this week. Skip Thursday — heavy rainfall expected.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUSTAINABILITY TAB -->
+      <div id="tab-sustainability" class="tab">
+        <div class="three-c">
+          <div class="susc">
+            <div style="font-size:.83rem;opacity:.78;margin-bottom:7px">Your Sustainability Score</div>
+            <svg viewBox="0 0 120 120" width="110" height="110" style="margin:14px auto;display:block">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#F9A825" stroke-width="10" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="69" style="transform-origin:60px 60px;transform:rotate(-90deg)"/>
+            </svg>
+            <div class="suss">78</div>
+            <div style="opacity:.78;margin-top:4px">out of 100 — Good</div>
+            <div style="margin-top:14px;display:flex;gap:14px;justify-content:center">
+              <div style="text-align:center"><div style="font-size:1.05rem;font-weight:700">↑5</div><div style="font-size:.7rem;opacity:.7">pts this month</div></div>
+              <div style="text-align:center"><div style="font-size:1.05rem;font-weight:700">Top 30%</div><div style="font-size:.7rem;opacity:.7">of farmers</div></div>
+            </div>
+          </div>
+          <div class="pnl"><div class="ph"><div class="pt2">Carbon Footprint</div><span class="bdg bgo">Medium</span></div>
+            <div style="text-align:center;margin-bottom:14px"><div class="num" style="font-size:1.9rem;font-weight:700;color:var(--ora)">2.4 T</div><div style="font-size:.76rem;color:var(--tx3)">CO₂e per acre per season</div></div>
+            <div style="display:flex;flex-direction:column;gap:9px;font-size:.8rem">
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;color:var(--tx)"><span>Fertilizer</span><span style="color:var(--red)">1.1T CO₂</span></div><div class="pb"><div class="pf" style="width:46%;background:var(--red)"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;color:var(--tx)"><span>Irrigation</span><span style="color:var(--ora)">0.7T CO₂</span></div><div class="pb"><div class="pf" style="width:29%;background:var(--ora)"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;color:var(--tx)"><span>Machinery</span><span style="color:var(--gold)">0.6T CO₂</span></div><div class="pb"><div class="pf" style="width:25%;background:var(--gold)"></div></div></div>
+            </div>
+            <div class="al als" style="margin-top:13px"><div class="al-ic">💡</div><div><div class="al-b">Switch to solar pump → cut 0.4T CO₂</div></div></div>
+          </div>
+          <div class="pnl"><div class="ph"><div class="pt2">Resource Usage</div></div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="background:var(--sur2);border-radius:12px;padding:13px;border:1px solid var(--bd)"><div style="font-size:.72rem;color:var(--tx3);margin-bottom:3px">Water Usage</div><div class="num" style="font-size:1.45rem;font-weight:700;color:var(--blue)">450 mm</div><div style="font-size:.73rem;color:var(--green)">vs 520mm avg → 13% less ✓</div></div>
+              <div style="background:var(--sur2);border-radius:12px;padding:13px;border:1px solid var(--bd)"><div style="font-size:.72rem;color:var(--tx3);margin-bottom:3px">Fertilizer Usage</div><div class="num" style="font-size:1.45rem;font-weight:700;color:var(--ora)">285 kg/ha</div><div style="font-size:.73rem;color:var(--red)">vs 250kg recommended → 14% over ↑</div></div>
+              <div class="al alw"><div class="al-ic">⚠️</div><div><div class="al-b">Reduce urea by 15kg/ha → +8 sustainability pts</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI ASSISTANT TAB -->
+      <div id="tab-ai" class="tab">
+        <div class="pnl" style="padding:0;overflow:hidden">
+          <div style="padding:14px 18px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:11px;background:var(--sur)">
+            <div style="width:36px;height:36px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.05rem">🤖</div>
+            <div><div style="font-weight:700;font-size:.88rem;color:var(--tx)">SmartHarvest AI Assistant</div><div style="font-size:.7rem;color:var(--green)">● Online · Multilingual</div></div>
+            <div style="margin-left:auto;font-size:.76rem;color:var(--tx3)">Hindi / English / Punjabi</div>
+          </div>
+          <div class="cwrap">
+            <div class="cmsgs" id="cmsgs">
+              <div class="cmsg ai"><div class="mav mav-a">🌾</div><div class="mb2"><strong>Namaste! 🙏 Main SmartHarvest AI hoon.</strong><br><br>I can help with crop recommendations, fertilizer guidance, pest management, irrigation, government schemes, and market prices. Ask in Hindi or English!</div></div>
+            </div>
+            <div class="cia">
+              <div class="cchips">
+                <div class="cchip" onclick="sendP(this.textContent)">🌾 Best crop for my soil?</div>
+                <div class="cchip" onclick="sendP(this.textContent)">💊 Wheat disease treatment</div>
+                <div class="cchip" onclick="sendP(this.textContent)">💧 Rice water requirement</div>
+                <div class="cchip" onclick="sendP(this.textContent)">📋 PM Kisan eligibility</div>
+                <div class="cchip" onclick="sendP(this.textContent)">📈 Current wheat MSP</div>
+              </div>
+              <div class="cirow">
+                <textarea class="cinp" id="cinp" placeholder="Ask about crops, weather, pests, schemes…" rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}"></textarea>
+                <button class="btn bp" onclick="sendChat()">Send ↑</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MARKETPLACE TAB -->
+      <div id="tab-marketplace" class="tab">
+        <div style="display:flex;gap:11px;margin-bottom:18px;flex-wrap:wrap;align-items:center">
+          <input class="fi2" style="max-width:280px" placeholder="🔍 Search stores…">
+          <select class="fi2" style="max-width:190px"><option>All Types</option><option>Seed Store</option><option>Fertilizer Shop</option><option>Equipment</option><option>Pesticide</option></select>
+          <span style="color:var(--tx3);font-size:.83rem">📍 Within 25km of Ludhiana</span>
+        </div>
+        <div class="sgrid">
+          <div class="scard"><span class="bdg bg2">🌱 Seed Store</span><div class="sn2">Punjab Agro Seeds</div><div class="sl">📍 Gill Rd, Ludhiana</div><div class="sp">📞 +91 98765-11234</div><div style="font-family:'Montserrat',sans-serif;font-size:.83rem;font-weight:700;color:var(--blue)">3.2 km away</div><div class="sacts"><button class="btn bo" style="padding:6px 11px;font-size:.76rem;flex:1">Directions</button><button class="btn bp" style="padding:6px 11px;font-size:.76rem;flex:1">Call</button></div></div>
+          <div class="scard"><span class="bdg bb">⚗️ Fertilizer Shop</span><div class="sn2">Kisan Fertilizers Pvt.</div><div class="sl">📍 PAU Road, Ludhiana</div><div class="sp">📞 +91 87654-22345</div><div style="font-family:'Montserrat',sans-serif;font-size:.83rem;font-weight:700;color:var(--blue)">5.8 km away</div><div class="sacts"><button class="btn bo" style="padding:6px 11px;font-size:.76rem;flex:1">Directions</button><button class="btn bp" style="padding:6px 11px;font-size:.76rem;flex:1">Call</button></div></div>
+          <div class="scard"><span class="bdg bgo">🚜 Equipment Dealer</span><div class="sn2">Green Harvest Machinery</div><div class="sl">📍 GT Road, Khanna</div><div class="sp">📞 +91 76543-33456</div><div style="font-family:'Montserrat',sans-serif;font-size:.83rem;font-weight:700;color:var(--blue)">12.4 km away</div><div class="sacts"><button class="btn bo" style="padding:6px 11px;font-size:.76rem;flex:1">Directions</button><button class="btn bp" style="padding:6px 11px;font-size:.76rem;flex:1">Call</button></div></div>
+          <div class="scard"><span class="bdg br">🧪 Pesticide Shop</span><div class="sn2">Crop Care Solutions</div><div class="sl">📍 Focal Point, Ludhiana</div><div class="sp">📞 +91 65432-44567</div><div style="font-family:'Montserrat',sans-serif;font-size:.83rem;font-weight:700;color:var(--blue)">7.1 km away</div><div class="sacts"><button class="btn bo" style="padding:6px 11px;font-size:.76rem;flex:1">Directions</button><button class="btn bp" style="padding:6px 11px;font-size:.76rem;flex:1">Call</button></div></div>
+          <div class="scard"><span class="bdg bg2">🌱 Seed Store</span><div class="sn2">National Seeds Corp</div><div class="sl">📍 Model Town, Ludhiana</div><div class="sp">📞 +91 54321-55678</div><div style="font-family:'Montserrat',sans-serif;font-size:.83rem;font-weight:700;color:var(--blue)">8.9 km away</div><div class="sacts"><button class="btn bo" style="padding:6px 11px;font-size:.76rem;flex:1">Directions</button><button class="btn bp" style="padding:6px 11px;font-size:.76rem;flex:1">Call</button></div></div>
+          <div class="scard"><span class="bdg bb">⚗️ Fertilizer Shop</span><div class="sn2">Jai Kisan Agro Center</div><div class="sl">📍 Doraha, Ludhiana</div><div class="sp">📞 +91 43210-66789</div><div style="font-family:'Montserrat',sans-serif;font-size:.83rem;font-weight:700;color:var(--blue)">14.2 km away</div><div class="sacts"><button class="btn bo" style="padding:6px 11px;font-size:.76rem;flex:1">Directions</button><button class="btn bp" style="padding:6px 11px;font-size:.76rem;flex:1">Call</button></div></div>
+        </div>
+      </div>
+
+      <!-- SCHEMES TAB -->
+      <div id="tab-schemes" class="tab">
+        <div class="pnl" style="margin-bottom:16px"><div style="display:flex;gap:11px;flex-wrap:wrap"><select class="fi2" style="max-width:190px"><option>Punjab</option><option>Rajasthan</option><option>All States</option></select><select class="fi2" style="max-width:190px"><option>All Types</option><option>Subsidy</option><option>Insurance</option><option>Loan</option></select><input class="fi2" style="max-width:260px" placeholder="Search schemes…"></div></div>
+        <div class="schc"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:7px"><div class="scn">PM Fasal Bima Yojana (PMFBY)</div><span class="bdg bg2">Insurance</span></div><p class="scd">Comprehensive crop insurance covering non-preventable natural risks. Premium as low as 1.5% for Rabi, 2% for Kharif crops.</p><div class="sce">📋 All farmers growing notified crops. Loanee farmers compulsory; non-loanee voluntary.</div><div style="display:flex;gap:9px"><button class="btn bp" style="padding:7px 15px;font-size:.8rem">Apply Now →</button><button class="btn bo" style="padding:7px 15px;font-size:.8rem">Learn More</button></div></div>
+        <div class="schc"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:7px"><div class="scn">PM-KISAN Samman Nidhi</div><span class="bdg bb">Direct Transfer</span></div><p class="scd">₹6,000 per year in three equal installments of ₹2,000 directly to bank accounts of eligible farmers.</p><div class="sce">📋 Landholding farmers. Family income &lt; ₹10,000/month from non-farming sources.</div><div style="display:flex;gap:9px"><button class="btn bp" style="padding:7px 15px;font-size:.8rem">Check Status →</button><button class="btn bo" style="padding:7px 15px;font-size:.8rem">Learn More</button></div></div>
+        <div class="schc"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:7px"><div class="scn">Kisan Credit Card (KCC)</div><span class="bdg bgo">Loan</span></div><p class="scd">Short-term credit at concessional 7% p.a. for crop cultivation, post-harvest expenses. Credit limit up to ₹3 lakh.</p><div class="sce">📋 Farmers, tenant farmers, oral lessees, sharecroppers.</div><div style="display:flex;gap:9px"><button class="btn bp" style="padding:7px 15px;font-size:.8rem">Apply at Bank →</button><button class="btn bo" style="padding:7px 15px;font-size:.8rem">Learn More</button></div></div>
+        <div class="schc"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:7px"><div class="scn">Punjab Agriculture Subsidy</div><span class="bdg bg2">Subsidy</span></div><p class="scd">50% subsidy on seeds, 55% on micro-irrigation, 75% on solar pumps, and precision farming tools for Punjab farmers.</p><div class="sce">📋 Registered Punjab farmers. Annual family income &lt; ₹4 lakh.</div><div style="display:flex;gap:9px"><button class="btn bp" style="padding:7px 15px;font-size:.8rem">Apply Online →</button><button class="btn bo" style="padding:7px 15px;font-size:.8rem">Learn More</button></div></div>
+      </div>
+
+      <!-- PROFILE TAB -->
+      <div id="tab-profile" class="tab">
+        <div class="ph2">
+          <div class="pav" id="prof-av">RK</div>
+          <div>
+            <div class="pnm" id="prof-nm">Rajesh Kumar</div>
+            <div class="psi">Member since January 2024 · Punjab</div>
+            <div class="psts">
+              <div class="pst"><div class="num">12</div><p>Predictions</p></div>
+              <div class="pst"><div class="num">3</div><p>Farms</p></div>
+              <div class="pst"><div class="num">7</div><p>Reports</p></div>
+              <div class="pst"><div class="num">78</div><p>Sust. Score</p></div>
+            </div>
+          </div>
+          <button class="btn bo" style="margin-left:auto">Edit Profile</button>
+        </div>
+        <div class="two-c">
+          <div class="pnl">
+            <div class="ph"><div class="pt2">Personal Information</div></div>
+            <div class="fr"><div class="fg"><label class="fl">Full Name</label><input class="fi2" id="pf-nm" value="Rajesh Kumar"></div><div class="fg"><label class="fl">Phone</label><input class="fi2" value="+91 98765 43210"></div></div>
+            <div class="fg"><label class="fl">Email</label><input class="fi2" value="rajesh@smartharvest.in" type="email"></div>
+            <div class="fr"><div class="fg"><label class="fl">State</label><select class="fi2"><option>Punjab</option></select></div><div class="fg"><label class="fl">Language</label><select class="fi2"><option>Punjabi</option><option>Hindi</option><option>English</option></select></div></div>
+            <button class="btn bp" onclick="saveProf(event)">Save Changes</button>
+          </div>
+          <div>
+            <div class="pnl" style="margin-bottom:14px">
+              <div class="ph"><div class="pt2">Farm Profiles</div><button class="btn bo" style="padding:4px 11px;font-size:.76rem">+ Add</button></div>
+              <div style="display:flex;flex-direction:column;gap:9px">
+                <div style="padding:11px;background:var(--sur2);border-radius:10px;border:1px solid var(--bd)"><div style="font-weight:600;font-size:.855rem;color:var(--tx)">🌾 Main Farm — Village Gill</div><div style="font-size:.76rem;color:var(--tx2);margin-top:3px">5.5 Acres · Loamy Soil · Ludhiana</div></div>
+                <div style="padding:11px;background:var(--sur2);border-radius:10px;border:1px solid var(--bd)"><div style="font-weight:600;font-size:.855rem;color:var(--tx)">🌻 Mustard Plot — Khanna</div><div style="font-size:.76rem;color:var(--tx2);margin-top:3px">2.2 Acres · Sandy Loam · Khanna</div></div>
+              </div>
+            </div>
+            <div class="pnl">
+              <div class="ph"><div class="pt2">Saved Reports</div></div>
+              <table><thead><tr><th>Report</th><th>Date</th><th></th></tr></thead><tbody>
+                <tr><td style="color:var(--tx)">Crop Recommendation</td><td style="color:var(--tx2)">Jan 2025</td><td><button class="btn bg" style="padding:3px 9px;font-size:.73rem">↓ PDF</button></td></tr>
+                <tr><td style="color:var(--tx)">Yield Analysis</td><td style="color:var(--tx2)">Dec 2024</td><td><button class="btn bg" style="padding:3px 9px;font-size:.73rem">↓ PDF</button></td></tr>
+                <tr><td style="color:var(--tx)">Sustainability</td><td style="color:var(--tx2)">Nov 2024</td><td><button class="btn bg" style="padding:3px 9px;font-size:.73rem">↓ PDF</button></td></tr>
+              </tbody></table>
+            </div>
+          </div>
+        </div>
+        <div class="pnl">
+          <div class="ph"><div class="pt2">Account Settings</div></div>
+          <div style="display:flex;gap:11px;flex-wrap:wrap">
+            <button class="btn bo">🔔 Notifications</button>
+            <button class="btn bo">🔒 Change Password</button>
+            <button class="btn bo">📥 Export Data</button>
+            <button class="btn bdanger" onclick="goto('landing')">← Log Out</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /pc -->
+  </div><!-- /mc2 -->
+</div><!-- /dashboard -->
+
+<script>
+const U={name:'Rajesh Kumar',init:'RK',state:'Punjab'};
+const TITLES={home:'Dashboard',crop:'Crop Recommendation',yield:'Yield Prediction',climate:'Climate Intelligence',disease:'Disease Analysis',irrigation:'Irrigation Planner',sustainability:'Sustainability Dashboard',ai:'AI Assistant',marketplace:'Marketplace',schemes:'Government Schemes',profile:'My Profile'};
+
+function goto(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  const el=document.getElementById('page-'+p);
+  if(el){el.classList.add('active');window.scrollTo(0,0);}
+}
+
+function goDash(tab){
+  goto('dashboard');
+  const t=tab||'home';
+  const ni=document.querySelector('.ni[onclick*="\''+t+'\'"]');
+  swTab(t,ni);
+}
+
+function scrollSec(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});}
+
+function swTab(name,el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('at'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('act'));
+  const tab=document.getElementById('tab-'+name);
+  if(tab)tab.classList.add('at');
+  if(el){el.classList.add('act');}
+  else{document.querySelectorAll('.ni').forEach(n=>{if(n.getAttribute('onclick')&&n.getAttribute('onclick').includes("'"+name+"'"))n.classList.add('act');});}
+  document.getElementById('ptitle').textContent=TITLES[name]||name;
+  document.getElementById('npnl').classList.remove('open');
+}
+
+function toggleTheme(){
+  const html=document.documentElement;
+  const dark=html.getAttribute('data-theme')==='dark';
+  html.setAttribute('data-theme',dark?'light':'dark');
+  const ico=dark?'🌙':'☀️';
+  document.querySelectorAll('#tb1,#tb2').forEach(b=>b&&(b.textContent=ico));
+  localStorage.setItem('sh-theme',dark?'light':'dark');
+}
+(function(){
+  const s=localStorage.getItem('sh-theme');
+  if(s==='dark'){
+    document.documentElement.setAttribute('data-theme','dark');
+    document.querySelectorAll('#tb1,#tb2').forEach(b=>b&&(b.textContent='☀️'));
+  }
+})();
+
+function doSignup(){
+  const nm=document.getElementById('su-name').value.trim();
+  const ph=document.getElementById('su-phone').value.trim();
+  const em=document.getElementById('su-email').value.trim();
+  const st=document.getElementById('su-state').value;
+  const pw=document.getElementById('su-pass').value;
+  const err=document.getElementById('su-err');
+  const suc=document.getElementById('su-suc');
+  if(!nm||!ph||!em||!st||pw.length<8||!em.includes('@')){
+    err.style.display='block';suc.style.display='none';return;
+  }
+  err.style.display='none';suc.style.display='block';
+  U.name=nm;U.state=st;
+  U.init=nm.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  setTimeout(()=>{updUI();goDash();},1500);
+}
+
+function doLogin(){
+  const em=document.getElementById('li-em').value.trim();
+  const pw=document.getElementById('li-pw').value;
+  const err=document.getElementById('li-err');
+  if(!em||!pw){err.style.display='block';return;}
+  err.style.display='none';
+  goDash();
+}
+
+function updUI(){
+  ['d-nm','prof-nm'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=U.name;});
+  ['d-av','prof-av'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=U.init;});
+}
+
+function saveProf(ev){
+  const n=document.getElementById('pf-nm').value.trim();
+  if(n){U.name=n;U.init=n.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);updUI();}
+  const b=ev.target;b.textContent='✅ Saved!';setTimeout(()=>b.textContent='Save Changes',2000);
+}
+
+function togNotif(){document.getElementById('npnl').classList.toggle('open');}
+function clrNotifs(){document.querySelectorAll('.ud').forEach(d=>d.remove());const nd=document.getElementById('ndot');if(nd)nd.remove();}
+document.addEventListener('click',function(e){
+  const p=document.getElementById('npnl');
+  if(p&&!p.contains(e.target)&&!e.target.closest('.ibtn'))p.classList.remove('open');
+});
+
+function selSoil(el){document.querySelectorAll('.sopt').forEach(s=>s.classList.remove('sel'));el.classList.add('sel');}
+
+function runCrop(){
+  document.getElementById('crop-form').style.display='none';
+  document.getElementById('crop-res').style.display='none';
+  const an=document.getElementById('crop-an');an.style.display='block';
+  const msgs=['Running AI crop analysis…','Matching soil profile…','Computing suitability scores…','Estimating profit margins…','Finalizing recommendations…'];
+  let i=0;const iv=setInterval(()=>{document.getElementById('an-txt').textContent=msgs[Math.min(i++,msgs.length-1)];},600);
+  setTimeout(()=>{clearInterval(iv);an.style.display='none';document.getElementById('crop-res').style.display='block';},3200);
+}
+function resetCrop(){document.getElementById('crop-res').style.display='none';document.getElementById('crop-form').style.display='block';}
+function showDet(crop,em,pct,profit,risk){
+  document.getElementById('det-title').textContent=em+' '+crop+' — Detailed Analysis';
+  document.getElementById('det-badge').textContent=pct+'% Match';
+  document.getElementById('det-profit').textContent='₹'+profit+'L/ac';
+  const r=document.getElementById('det-risk');
+  r.textContent=risk>50?'High':risk>30?'Medium':'Low';
+  r.style.color=risk>50?'var(--red)':risk>30?'var(--ora)':'var(--green)';
+  document.getElementById('det-yield').textContent=pct>85?'4.8 T':pct>75?'3.5 T':'2.8 T';
+  document.getElementById('det-pnl').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+const YD={Wheat:{ypa:4.8,pq:2275,seed:3000,fert:4400,water:1600,lab:5000},Mustard:{ypa:1.8,pq:5450,seed:2000,fert:3600,water:1200,lab:4000},Rice:{ypa:3.5,pq:2183,seed:3500,fert:5000,water:3000,lab:6000},Maize:{ypa:3.2,pq:1870,seed:4000,fert:4800,water:2000,lab:5000},Cotton:{ypa:1.5,pq:6620,seed:5000,fert:6000,water:2500,lab:7000},Soybean:{ypa:1.2,pq:4600,seed:3000,fert:3000,water:1400,lab:4500},Sugarcane:{ypa:35,pq:350,seed:8000,fert:8000,water:5000,lab:10000},Barley:{ypa:3.5,pq:1635,seed:2500,fert:3500,water:1400,lab:4000}};
+function calcY(){
+  const crop=document.getElementById('y-crop').value;
+  const sz=parseFloat(document.getElementById('y-sz').value)||5;
+  const d=YD[crop]||YD.Wheat;
+  const tot=sz*d.ypa;
+  const rev=tot*10*d.pq;
+  const c={s:sz*d.seed,f:sz*d.fert,w:sz*d.water,l:sz*d.lab};
+  const tc=c.s+c.f+c.w+c.l;
+  const p=rev-tc;
+  const f=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+  document.getElementById('y-tot').textContent=tot.toFixed(1)+' T';
+  document.getElementById('y-sub').textContent='For '+sz+' acres of '+crop;
+  document.getElementById('y-seed').textContent='-'+f(c.s);
+  document.getElementById('y-fert').textContent='-'+f(c.f);
+  document.getElementById('y-water').textContent='-'+f(c.w);
+  document.getElementById('y-lab').textContent='-'+f(c.l);
+  document.getElementById('y-rev').textContent='+'+f(rev);
+  const ne=document.getElementById('y-net');
+  ne.textContent=f(p);ne.style.color=p>0?'var(--green)':'var(--red)';
+}
+
+const REPS=[
+  "Based on your Punjab farm with loamy soil, I recommend <strong>Wheat (HD-3086)</strong> this Rabi season.<br><br>Key actions:<br>• Apply Urea 120kg/ha in 3 splits<br>• Irrigate at crown root initiation (21 DAS)<br>• Monitor for Powdery Mildew after February<br>• Expected yield: 4.8 T/acre",
+  "For wheat disease management with 68% humidity:<br><br>🔴 <strong>Immediate:</strong> Spray Propiconazole 25 EC @ 0.1%<br>🟡 <strong>Weekly:</strong> Scout for Yellow Rust on lower leaves<br>✅ <strong>Tip:</strong> Avoid overhead irrigation — use drip/furrow to reduce canopy humidity",
+  "Rice water requirement by stage:<br><br>💧 <strong>Nursery:</strong> 2-3cm standing water<br>💧 <strong>Transplanting:</strong> 5cm standing water<br>💧 <strong>Panicle Initiation:</strong> Critical — ensure 5cm<br>💧 <strong>Grain Filling:</strong> Alternate wet-dry<br>💧 <strong>Maturity:</strong> Drain 15 days before harvest<br><br>Total: <strong>800–1200mm</strong>",
+  "<strong>PM-KISAN Eligibility:</strong><br>• Landholding farmer family<br>• Annual non-farming income &lt; ₹2 lakh<br>• Valid Aadhaar + land records required<br>• ₹6,000/year in 3 installments<br><br><strong>Apply at:</strong> pmkisan.gov.in or nearest CSC center",
+  "<strong>Wheat MSP 2024-25:</strong> ₹2,275 per quintal (↑7% from last year)<br><br><strong>Where to sell:</strong><br>• APMC mandis in your district<br>• PUNSUP — Punjab Grains Procurement<br>• e-NAM portal for better market prices<br><br>💡 With 5.5 acres at 4.8T/ac → <strong>₹6.03 lakh</strong> at current MSP"
+];
+let ri=0;
+function sendChat(){
+  const inp=document.getElementById('cinp');
+  const t=inp.value.trim();if(!t)return;
+  addMsg('u',t);inp.value='';
+  const cm=document.getElementById('cmsgs');
+  const ty=document.createElement('div');
+  ty.className='cmsg ai';ty.id='typing';
+  ty.innerHTML='<div class="mav mav-a">🌾</div><div class="mb2"><div class="tid"><div class="td2"></div><div class="td2"></div><div class="td2"></div></div></div>';
+  cm.appendChild(ty);cm.scrollTop=cm.scrollHeight;
+  setTimeout(()=>{const e=document.getElementById('typing');if(e)e.remove();addMsg('ai',REPS[ri%REPS.length]);ri++;},1500);
+}
+function sendP(t){document.getElementById('cinp').value=t;sendChat();}
+function addMsg(who,html){
+  const cm=document.getElementById('cmsgs');
+  const d=document.createElement('div');
+  d.className='cmsg '+(who==='ai'?'ai':'u');
+  d.innerHTML=who==='ai'?`<div class="mav mav-a">🌾</div><div class="mb2">${html}</div>`:`<div class="mav mav-u">RK</div><div class="mb2">${html}</div>`;
+  cm.appendChild(d);cm.scrollTop=cm.scrollHeight;
+}
+
+window.addEventListener('DOMContentLoaded',()=>{calcY();});
+</script>
+</body>
+</html>
