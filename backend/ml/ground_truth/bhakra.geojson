@@ -1,0 +1,915 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.05,
+     29.69
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.08,
+     29.71
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.12,
+     29.72
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.15,
+     29.7
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.18,
+     29.73
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.2,
+     29.68
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.03,
+     29.75
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.1,
+     29.67
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.22,
+     29.74
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.25,
+     29.69
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.07,
+     29.76
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.14,
+     29.65
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.11,
+     29.78
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.16,
+     29.66
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.19,
+     29.77
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.24,
+     29.71
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.02,
+     29.8
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.09,
+     29.82
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.13,
+     29.79
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.17,
+     29.63
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.21,
+     29.64
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.06,
+     29.83
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.23,
+     29.67
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.04,
+     29.85
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.1,
+     29.62
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.26,
+     29.72
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.15,
+     29.81
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.08,
+     29.84
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.2,
+     29.76
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.12,
+     29.61
+    ]
+   },
+   "properties": {
+    "crop": "rice"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.62,
+     29.95
+    ]
+   },
+   "properties": {
+    "crop": "cotton"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.65,
+     29.98
+    ]
+   },
+   "properties": {
+    "crop": "cotton"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.58,
+     30.01
+    ]
+   },
+   "properties": {
+    "crop": "cotton"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.6,
+     29.92
+    ]
+   },
+   "properties": {
+    "crop": "cotton"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.55,
+     29.97
+    ]
+   },
+   "properties": {
+    "crop": "cotton"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.68,
+     30.03
+    ]
+   },
+   "properties": {
+    "crop": "cotton"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.63,
+     30.05
+    ]
+   },
+   "properties": {
+    "crop": "cotton"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.57,
+     29.9
+    ]
+   },
+   "properties": {
+    "crop": "cotton"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.7,
+     29.94
+    ]
+   },
+   "properties": {
+    "crop": "cotton"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.66,
+     30.0
+    ]
+   },
+   "properties": {
+    "crop": "cotton"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.53,
+     29.96
+    ]
+   },
+   "properties": {
+    "crop": "cotton"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.61,
+     30.07
+    ]
+   },
+   "properties": {
+    "crop": "cotton"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.72,
+     29.91
+    ]
+   },
+   "properties": {
+    "crop": "cotton"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.56,
+     30.04
+    ]
+   },
+   "properties": {
+    "crop": "cotton"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.64,
+     29.88
+    ]
+   },
+   "properties": {
+    "crop": "cotton"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.59,
+     30.08
+    ]
+   },
+   "properties": {
+    "crop": "cotton"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.67,
+     29.93
+    ]
+   },
+   "properties": {
+    "crop": "cotton"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.54,
+     30.02
+    ]
+   },
+   "properties": {
+    "crop": "cotton"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.71,
+     29.99
+    ]
+   },
+   "properties": {
+    "crop": "cotton"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.69,
+     30.06
+    ]
+   },
+   "properties": {
+    "crop": "cotton"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.8,
+     30.35
+    ]
+   },
+   "properties": {
+    "crop": "others"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.83,
+     30.38
+    ]
+   },
+   "properties": {
+    "crop": "others"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.78,
+     30.42
+    ]
+   },
+   "properties": {
+    "crop": "others"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.85,
+     30.33
+    ]
+   },
+   "properties": {
+    "crop": "others"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.9,
+     30.4
+    ]
+   },
+   "properties": {
+    "crop": "others"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.82,
+     30.45
+    ]
+   },
+   "properties": {
+    "crop": "others"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.76,
+     30.36
+    ]
+   },
+   "properties": {
+    "crop": "others"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.88,
+     30.31
+    ]
+   },
+   "properties": {
+    "crop": "others"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.92,
+     30.43
+    ]
+   },
+   "properties": {
+    "crop": "others"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.79,
+     30.48
+    ]
+   },
+   "properties": {
+    "crop": "others"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.86,
+     30.37
+    ]
+   },
+   "properties": {
+    "crop": "others"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.75,
+     30.41
+    ]
+   },
+   "properties": {
+    "crop": "others"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.93,
+     30.34
+    ]
+   },
+   "properties": {
+    "crop": "others"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.81,
+     30.5
+    ]
+   },
+   "properties": {
+    "crop": "others"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.87,
+     30.46
+    ]
+   },
+   "properties": {
+    "crop": "others"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.77,
+     30.32
+    ]
+   },
+   "properties": {
+    "crop": "others"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.84,
+     30.44
+    ]
+   },
+   "properties": {
+    "crop": "others"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.91,
+     30.39
+    ]
+   },
+   "properties": {
+    "crop": "others"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.74,
+     30.47
+    ]
+   },
+   "properties": {
+    "crop": "others"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.89,
+     30.49
+    ]
+   },
+   "properties": {
+    "crop": "others"
+   }
+  }
+ ]
+}

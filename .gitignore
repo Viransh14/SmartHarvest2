@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+backend/.env
+backend/.cache/
+backend/ml/models/*.joblib
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.env
+
+# Earth Engine / secrets
+*service-account*.json
+*-key.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
